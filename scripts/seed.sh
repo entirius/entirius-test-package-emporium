@@ -392,6 +392,8 @@ expected = {(1, "default-europe", "pl"), (2, "default-europe", "en"), (3, "defau
 assert got == expected, f"agreement clause sets attached wrong: {sorted(got)}"
 print("Agreement clause sets OK")
 '
+    echo "Loading the cookie banner (published by the seed script)..."
+    docker exec -i -w "$SVC_DIR" "$CONTAINER" python manage.py shell < "$PACKAGE_ROOT/scripts/seed-cookie-banner.py"
     echo "Auto-publishing agreement versions..."
     docker exec -w "$SVC_DIR" "$CONTAINER" bash -c 'DJANGO_SETTINGS_MODULE=main.settings python -c "
 import django; django.setup()

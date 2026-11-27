@@ -1,0 +1,1209 @@
+# =========================================================================
+# Polish CMS pages (static-page, language PL): home, about, contact, product-showcase, blog landing.
+# One extra Draft per language on the same Route (the storefront picks the draft by the visitor's `lg`),
+# tied to its English draft through a ContentSet so the CMS lists them as translations of each other.
+# Same sections, tiles and tile ids as the English originals (images are patched in by
+# scripts/upload-contentdb-images.sh, which patches every Content record).
+#
+# Reserved pks (1000-1099 = Polish CMS content; 900-917 belong to the django-agreements legal pages):
+#   Content 1001..1010 (draft body odd, published snapshot even; home, about, contact, product-showcase, blog)
+#   Draft 1001..1005, Published 1001..1005, ContentSet 1001..1005, DraftToContentSet 1001..1010
+# Routes 1, 2, 3, 9, 10 are declared again (same fields as django_contentdb.cfg.yaml) only to attach the
+# Polish drafts: Route.drafts is the owning side of the M2M. Loaded after django_contentdb.cfg.yaml.
+#
+# Polish footer (layout extender `footer`, language PL): Content 1011 (draft body) / 1012 (published snapshot),
+# Draft 1006, Published 1006, ContentSet 1006, DraftToContentSet 1011-1012; Route 13 is declared again to attach
+# the draft. Same columns and links as the English footer, category links in the Polish url keys. Its Content is
+# dated BEFORE the English footer's (2026-03-15): a storefront that does not pick the footer by language reads the
+# newest answer first and keeps the English one; one that does shows each visitor their own. The header
+# (megamenu) layout extender has no Polish variant.
+# =========================================================================
+
+# --- Page 1: home (PL) ---
+- model: django_contentdb.content
+  pk: 1001
+  fields:
+    uid: c0001001-0001-4000-8000-000000001001
+    content:
+      document_configs: {}
+      tiles:
+        bb000101-0001-4000-8000-000000000001:
+          core_type: tile-hero
+          dye: 1
+          tile_align: left
+          title: "Fotele na długie zmiany"
+          description: "<p>Fotele dowodzenia, rozkładane i obrotowe z kolekcji Orion i Solaris.</p>"
+          custom_buttons:
+            - label: "Zobacz krzesła"
+              url: "/c/krzesla"
+              type: "internal"
+        bb000101-0002-4000-8000-000000000001:
+          core_type: tile-hero
+          dye: 2
+          tile_align: right
+          title: "Do 25% taniej na wybrane meble"
+          description: "<p>Sofy, pufy i zestawy w najniższych cenach w tym sezonie.</p>"
+          custom_buttons:
+            - label: "Przejdź do wyprzedaży"
+              url: "/c/wyprzedaz"
+              type: "internal"
+        bb000102-0001-4000-8000-000000000001:
+          core_type: tile-title-desc-img
+          title: "Dostawa w całej Europie"
+          description: "<p>Przesyłki ze śledzeniem do każdego kraju, w którym sprzedajemy.</p>"
+        bb000102-0002-4000-8000-000000000001:
+          core_type: tile-title-desc-img
+          title: "30 dni na zwrot"
+          description: "<p>Nie pasuje? Odeślij produkt w ciągu 30 dni.</p>"
+        bb000102-0003-4000-8000-000000000001:
+          core_type: tile-title-desc-img
+          title: "Bezpieczne płatności"
+          description: "<p>Karta, przelew i płatności odroczone.</p>"
+        bb000105-0001-4000-8000-000000000001:
+          core_type: tile-product
+          sku: "ENT-C004"
+        bb000105-0002-4000-8000-000000000001:
+          core_type: tile-product
+          sku: "ENT-O003"
+        bb000105-0003-4000-8000-000000000001:
+          core_type: tile-product
+          sku: "ENT-S004"
+        bb000105-0004-4000-8000-000000000001:
+          core_type: tile-product
+          sku: "ENT-B005"
+        bb000106-0001-4000-8000-000000000001:
+          core_type: tile-image
+        bb000106-0002-4000-8000-000000000001:
+          core_type: tile-txt-btn
+          dye: 1
+          description: "<h2>Meble do życia na orbicie</h2><p>Entirius to sklep demonstracyjny platformy e-commerce Entirius. Każdy produkt, cena i promocja pochodzą z danych startowych platformy.</p>"
+          custom_buttons:
+            - label: "O nas"
+              url: "/about"
+              type: "internal"
+        bb000107-0001-4000-8000-000000000001:
+          core_type: tile-accordion
+          accordion_tile:
+            - label: "Jak długo trwa dostawa?"
+              wysiwyg: "<p>Większość zamówień dociera w ciągu 3-7 dni roboczych. Link do śledzenia przesyłki otrzymasz, gdy tylko paczka opuści nasz magazyn.</p>"
+            - label: "Czy mogę zwrócić produkt?"
+              wysiwyg: "<p>Tak, w ciągu 30 dni od dostawy. Produkt powinien być nieużywany i w oryginalnym opakowaniu.</p>"
+            - label: "Jakie metody płatności przyjmujecie?"
+              wysiwyg: "<p>Płatności kartą, przelew bankowy i płatności odroczone, w zależności od kraju.</p>"
+            - label: "Czy muszę mieć konto, żeby złożyć zamówienie?"
+              wysiwyg: "<p>Nie. Zamówienie możesz złożyć jako gość; konto pozwala przeglądać zamówienia i zapisywać adresy.</p>"
+            - label: "Jak działają kody rabatowe?"
+              wysiwyg: "<p>Wpisz kod w koszyku lub przy składaniu zamówienia. Do jednego zamówienia można użyć tylko jednego kodu.</p>"
+      sections:
+        aa000101-0000-4000-8000-000000000001:
+          core_type: section-hero-slider
+          width: full_width
+        aa000102-0000-4000-8000-000000000001:
+          core_type: section-icon-grid
+          dye: 1
+          title: "Dlaczego warto kupować u nas"
+        aa000103-0000-4000-8000-000000000001:
+          core_type: section-product-slider-category
+          grid: slider
+          title: "Krzesła"
+          description: "<p>Od mostków dowodzenia po ciche zakątki.</p>"
+          custom_field: "chairs"
+          custom_buttons:
+            - label: "Wszystkie krzesła"
+              url: "/c/krzesla"
+              type: "internal"
+        aa000104-0000-4000-8000-000000000001:
+          core_type: section-banner
+          dye: 2
+          banner_type: banner
+          width: container
+          tile_align: left
+          margin: true
+          title: "Zestaw Komfortu Dowódcy"
+          description: "<p>Sofa, puf i poduszki, które do siebie pasują, taniej niż osobno.</p>"
+          product_sku: "ENT-BND01"
+          custom_buttons:
+            - label: "Zobacz zestaw"
+              url: "/p/zestaw-komfortu-dowodcy"
+              type: "internal"
+        aa000105-0000-4000-8000-000000000001:
+          core_type: section-product-slider-via-sku
+          grid: grid
+          title: "Wyprzedaż"
+          custom_buttons:
+            - label: "Wszystkie promocje"
+              url: "/c/wyprzedaz"
+              type: "internal"
+        aa000106-0000-4000-8000-000000000001:
+          core_type: section-image-text
+          width: container
+          margin: true
+        aa000107-0000-4000-8000-000000000001:
+          core_type: section-accordion
+          dye: 1
+          title: "Najczęstsze pytania"
+      tiles_order:
+        aa000101-0000-4000-8000-000000000001:
+          - bb000101-0001-4000-8000-000000000001
+          - bb000101-0002-4000-8000-000000000001
+        aa000102-0000-4000-8000-000000000001:
+          - bb000102-0001-4000-8000-000000000001
+          - bb000102-0002-4000-8000-000000000001
+          - bb000102-0003-4000-8000-000000000001
+        aa000105-0000-4000-8000-000000000001:
+          - bb000105-0001-4000-8000-000000000001
+          - bb000105-0002-4000-8000-000000000001
+          - bb000105-0003-4000-8000-000000000001
+          - bb000105-0004-4000-8000-000000000001
+        aa000106-0000-4000-8000-000000000001:
+          - bb000106-0001-4000-8000-000000000001
+          - bb000106-0002-4000-8000-000000000001
+        aa000107-0000-4000-8000-000000000001:
+          - bb000107-0001-4000-8000-000000000001
+      sections_order:
+        - aa000101-0000-4000-8000-000000000001
+        - aa000102-0000-4000-8000-000000000001
+        - aa000103-0000-4000-8000-000000000001
+        - aa000104-0000-4000-8000-000000000001
+        - aa000105-0000-4000-8000-000000000001
+        - aa000106-0000-4000-8000-000000000001
+        - aa000107-0000-4000-8000-000000000001
+    extension: null
+    meta:
+      title: "Meble do życia na orbicie"
+      description: "Witamy w sklepie demonstracyjnym Entirius"
+      og_title: "Sklep demonstracyjny Entirius"
+      og_description: "Twoja nowoczesna platforma e-commerce"
+    created_at: 2026-11-27 10:00:00+00:00
+    updated_at: 2026-11-27 10:00:00+00:00
+    category: null
+
+# home (PL) — published snapshot
+- model: django_contentdb.content
+  pk: 1002
+  fields:
+    uid: c0001001-0002-4000-8000-000000001002
+    content:
+      document_configs: {}
+      tiles:
+        bb000101-0001-4000-8000-000000000001:
+          core_type: tile-hero
+          dye: 1
+          tile_align: left
+          title: "Fotele na długie zmiany"
+          description: "<p>Fotele dowodzenia, rozkładane i obrotowe z kolekcji Orion i Solaris.</p>"
+          custom_buttons:
+            - label: "Zobacz krzesła"
+              url: "/c/krzesla"
+              type: "internal"
+        bb000101-0002-4000-8000-000000000001:
+          core_type: tile-hero
+          dye: 2
+          tile_align: right
+          title: "Do 25% taniej na wybrane meble"
+          description: "<p>Sofy, pufy i zestawy w najniższych cenach w tym sezonie.</p>"
+          custom_buttons:
+            - label: "Przejdź do wyprzedaży"
+              url: "/c/wyprzedaz"
+              type: "internal"
+        bb000102-0001-4000-8000-000000000001:
+          core_type: tile-title-desc-img
+          title: "Dostawa w całej Europie"
+          description: "<p>Przesyłki ze śledzeniem do każdego kraju, w którym sprzedajemy.</p>"
+        bb000102-0002-4000-8000-000000000001:
+          core_type: tile-title-desc-img
+          title: "30 dni na zwrot"
+          description: "<p>Nie pasuje? Odeślij produkt w ciągu 30 dni.</p>"
+        bb000102-0003-4000-8000-000000000001:
+          core_type: tile-title-desc-img
+          title: "Bezpieczne płatności"
+          description: "<p>Karta, przelew i płatności odroczone.</p>"
+        bb000105-0001-4000-8000-000000000001:
+          core_type: tile-product
+          sku: "ENT-C004"
+        bb000105-0002-4000-8000-000000000001:
+          core_type: tile-product
+          sku: "ENT-O003"
+        bb000105-0003-4000-8000-000000000001:
+          core_type: tile-product
+          sku: "ENT-S004"
+        bb000105-0004-4000-8000-000000000001:
+          core_type: tile-product
+          sku: "ENT-B005"
+        bb000106-0001-4000-8000-000000000001:
+          core_type: tile-image
+        bb000106-0002-4000-8000-000000000001:
+          core_type: tile-txt-btn
+          dye: 1
+          description: "<h2>Meble do życia na orbicie</h2><p>Entirius to sklep demonstracyjny platformy e-commerce Entirius. Każdy produkt, cena i promocja pochodzą z danych startowych platformy.</p>"
+          custom_buttons:
+            - label: "O nas"
+              url: "/about"
+              type: "internal"
+        bb000107-0001-4000-8000-000000000001:
+          core_type: tile-accordion
+          accordion_tile:
+            - label: "Jak długo trwa dostawa?"
+              wysiwyg: "<p>Większość zamówień dociera w ciągu 3-7 dni roboczych. Link do śledzenia przesyłki otrzymasz, gdy tylko paczka opuści nasz magazyn.</p>"
+            - label: "Czy mogę zwrócić produkt?"
+              wysiwyg: "<p>Tak, w ciągu 30 dni od dostawy. Produkt powinien być nieużywany i w oryginalnym opakowaniu.</p>"
+            - label: "Jakie metody płatności przyjmujecie?"
+              wysiwyg: "<p>Płatności kartą, przelew bankowy i płatności odroczone, w zależności od kraju.</p>"
+            - label: "Czy muszę mieć konto, żeby złożyć zamówienie?"
+              wysiwyg: "<p>Nie. Zamówienie możesz złożyć jako gość; konto pozwala przeglądać zamówienia i zapisywać adresy.</p>"
+            - label: "Jak działają kody rabatowe?"
+              wysiwyg: "<p>Wpisz kod w koszyku lub przy składaniu zamówienia. Do jednego zamówienia można użyć tylko jednego kodu.</p>"
+      sections:
+        aa000101-0000-4000-8000-000000000001:
+          core_type: section-hero-slider
+          width: full_width
+        aa000102-0000-4000-8000-000000000001:
+          core_type: section-icon-grid
+          dye: 1
+          title: "Dlaczego warto kupować u nas"
+        aa000103-0000-4000-8000-000000000001:
+          core_type: section-product-slider-category
+          grid: slider
+          title: "Krzesła"
+          description: "<p>Od mostków dowodzenia po ciche zakątki.</p>"
+          custom_field: "chairs"
+          custom_buttons:
+            - label: "Wszystkie krzesła"
+              url: "/c/krzesla"
+              type: "internal"
+        aa000104-0000-4000-8000-000000000001:
+          core_type: section-banner
+          dye: 2
+          banner_type: banner
+          width: container
+          tile_align: left
+          margin: true
+          title: "Zestaw Komfortu Dowódcy"
+          description: "<p>Sofa, puf i poduszki, które do siebie pasują, taniej niż osobno.</p>"
+          product_sku: "ENT-BND01"
+          custom_buttons:
+            - label: "Zobacz zestaw"
+              url: "/p/zestaw-komfortu-dowodcy"
+              type: "internal"
+        aa000105-0000-4000-8000-000000000001:
+          core_type: section-product-slider-via-sku
+          grid: grid
+          title: "Wyprzedaż"
+          custom_buttons:
+            - label: "Wszystkie promocje"
+              url: "/c/wyprzedaz"
+              type: "internal"
+        aa000106-0000-4000-8000-000000000001:
+          core_type: section-image-text
+          width: container
+          margin: true
+        aa000107-0000-4000-8000-000000000001:
+          core_type: section-accordion
+          dye: 1
+          title: "Najczęstsze pytania"
+      tiles_order:
+        aa000101-0000-4000-8000-000000000001:
+          - bb000101-0001-4000-8000-000000000001
+          - bb000101-0002-4000-8000-000000000001
+        aa000102-0000-4000-8000-000000000001:
+          - bb000102-0001-4000-8000-000000000001
+          - bb000102-0002-4000-8000-000000000001
+          - bb000102-0003-4000-8000-000000000001
+        aa000105-0000-4000-8000-000000000001:
+          - bb000105-0001-4000-8000-000000000001
+          - bb000105-0002-4000-8000-000000000001
+          - bb000105-0003-4000-8000-000000000001
+          - bb000105-0004-4000-8000-000000000001
+        aa000106-0000-4000-8000-000000000001:
+          - bb000106-0001-4000-8000-000000000001
+          - bb000106-0002-4000-8000-000000000001
+        aa000107-0000-4000-8000-000000000001:
+          - bb000107-0001-4000-8000-000000000001
+      sections_order:
+        - aa000101-0000-4000-8000-000000000001
+        - aa000102-0000-4000-8000-000000000001
+        - aa000103-0000-4000-8000-000000000001
+        - aa000104-0000-4000-8000-000000000001
+        - aa000105-0000-4000-8000-000000000001
+        - aa000106-0000-4000-8000-000000000001
+        - aa000107-0000-4000-8000-000000000001
+    extension: null
+    meta:
+      title: "Meble do życia na orbicie"
+      description: "Witamy w sklepie demonstracyjnym Entirius"
+      og_title: "Sklep demonstracyjny Entirius"
+      og_description: "Twoja nowoczesna platforma e-commerce"
+    created_at: 2026-11-27 10:00:00+00:00
+    updated_at: 2026-11-27 10:00:00+00:00
+    category: null
+
+# --- Page 2: about (PL) ---
+- model: django_contentdb.content
+  pk: 1003
+  fields:
+    uid: c0001002-0001-4000-8000-000000001003
+    content:
+      document_configs: {}
+      tiles:
+        bb000201-0001-4000-8000-000000000001:
+          core_type: tile-txt-btn
+          title: "O nas"
+          description: "<p>Jesteśmy nowoczesną platformą e-commerce stworzoną z myślą o skali i elastyczności.</p>"
+        bb000202-0001-4000-8000-000000000001:
+          core_type: tile-txt-btn
+          title: "Nasza misja"
+          description: "<p>Sprawić, by e-commerce był dostępny i skuteczny dla każdej firmy.</p>"
+      sections:
+        aa000201-0000-4000-8000-000000000001:
+          core_type: section-text
+          width: container
+        aa000202-0000-4000-8000-000000000001:
+          core_type: section-image-text
+          width: container
+      tiles_order:
+        aa000201-0000-4000-8000-000000000001:
+          - bb000201-0001-4000-8000-000000000001
+        aa000202-0000-4000-8000-000000000001:
+          - bb000202-0001-4000-8000-000000000001
+      sections_order:
+        - aa000201-0000-4000-8000-000000000001
+        - aa000202-0000-4000-8000-000000000001
+    extension: null
+    meta:
+      title: "O nas"
+      description: "Poznaj platformę Entirius"
+      og_title: "O Entirius"
+      og_description: "Nowoczesna platforma e-commerce stworzona z myślą o skali"
+    created_at: 2026-11-27 10:00:00+00:00
+    updated_at: 2026-11-27 10:00:00+00:00
+    category: null
+
+# about (PL) — published snapshot
+- model: django_contentdb.content
+  pk: 1004
+  fields:
+    uid: c0001002-0002-4000-8000-000000001004
+    content:
+      document_configs: {}
+      tiles:
+        bb000201-0001-4000-8000-000000000001:
+          core_type: tile-txt-btn
+          title: "O nas"
+          description: "<p>Jesteśmy nowoczesną platformą e-commerce stworzoną z myślą o skali i elastyczności.</p>"
+        bb000202-0001-4000-8000-000000000001:
+          core_type: tile-txt-btn
+          title: "Nasza misja"
+          description: "<p>Sprawić, by e-commerce był dostępny i skuteczny dla każdej firmy.</p>"
+      sections:
+        aa000201-0000-4000-8000-000000000001:
+          core_type: section-text
+          width: container
+        aa000202-0000-4000-8000-000000000001:
+          core_type: section-image-text
+          width: container
+      tiles_order:
+        aa000201-0000-4000-8000-000000000001:
+          - bb000201-0001-4000-8000-000000000001
+        aa000202-0000-4000-8000-000000000001:
+          - bb000202-0001-4000-8000-000000000001
+      sections_order:
+        - aa000201-0000-4000-8000-000000000001
+        - aa000202-0000-4000-8000-000000000001
+    extension: null
+    meta:
+      title: "O nas"
+      description: "Poznaj platformę Entirius"
+      og_title: "O Entirius"
+      og_description: "Nowoczesna platforma e-commerce stworzona z myślą o skali"
+    created_at: 2026-11-27 10:00:00+00:00
+    updated_at: 2026-11-27 10:00:00+00:00
+    category: null
+
+# --- Page 3: contact (PL) ---
+- model: django_contentdb.content
+  pk: 1005
+  fields:
+    uid: c0001003-0001-4000-8000-000000001005
+    content:
+      document_configs: {}
+      tiles:
+        bb000301-0001-4000-8000-000000000001:
+          core_type: tile-txt-btn
+          title: "Skontaktuj się z nami"
+          description: "<p>Napisz do naszego zespołu w sprawie pytań lub wsparcia.</p>"
+        bb000302-0001-4000-8000-000000000001:
+          core_type: tile-accordion
+          accordion_tile:
+            - label: "Jak skontaktować się z obsługą klienta?"
+              wysiwyg: "<p>Napisz na support@entirius.com lub skorzystaj z formularza kontaktowego.</p>"
+            - label: "Jakie są godziny pracy?"
+              wysiwyg: "<p>Od poniedziałku do piątku, 9:00-17:00 CET.</p>"
+      sections:
+        aa000301-0000-4000-8000-000000000001:
+          core_type: section-text
+          width: container
+        aa000302-0000-4000-8000-000000000001:
+          core_type: section-accordion
+          width: container
+      tiles_order:
+        aa000301-0000-4000-8000-000000000001:
+          - bb000301-0001-4000-8000-000000000001
+        aa000302-0000-4000-8000-000000000001:
+          - bb000302-0001-4000-8000-000000000001
+      sections_order:
+        - aa000301-0000-4000-8000-000000000001
+        - aa000302-0000-4000-8000-000000000001
+    extension: null
+    meta:
+      title: "Kontakt"
+      description: "Skontaktuj się z zespołem Entirius"
+      og_title: "Kontakt z Entirius"
+      og_description: "Napisz do naszego zespołu wsparcia"
+    created_at: 2026-11-27 10:00:00+00:00
+    updated_at: 2026-11-27 10:00:00+00:00
+    category: null
+
+# contact (PL) — published snapshot
+- model: django_contentdb.content
+  pk: 1006
+  fields:
+    uid: c0001003-0002-4000-8000-000000001006
+    content:
+      document_configs: {}
+      tiles:
+        bb000301-0001-4000-8000-000000000001:
+          core_type: tile-txt-btn
+          title: "Skontaktuj się z nami"
+          description: "<p>Napisz do naszego zespołu w sprawie pytań lub wsparcia.</p>"
+        bb000302-0001-4000-8000-000000000001:
+          core_type: tile-accordion
+          accordion_tile:
+            - label: "Jak skontaktować się z obsługą klienta?"
+              wysiwyg: "<p>Napisz na support@entirius.com lub skorzystaj z formularza kontaktowego.</p>"
+            - label: "Jakie są godziny pracy?"
+              wysiwyg: "<p>Od poniedziałku do piątku, 9:00-17:00 CET.</p>"
+      sections:
+        aa000301-0000-4000-8000-000000000001:
+          core_type: section-text
+          width: container
+        aa000302-0000-4000-8000-000000000001:
+          core_type: section-accordion
+          width: container
+      tiles_order:
+        aa000301-0000-4000-8000-000000000001:
+          - bb000301-0001-4000-8000-000000000001
+        aa000302-0000-4000-8000-000000000001:
+          - bb000302-0001-4000-8000-000000000001
+      sections_order:
+        - aa000301-0000-4000-8000-000000000001
+        - aa000302-0000-4000-8000-000000000001
+    extension: null
+    meta:
+      title: "Kontakt"
+      description: "Skontaktuj się z zespołem Entirius"
+      og_title: "Kontakt z Entirius"
+      og_description: "Napisz do naszego zespołu wsparcia"
+    created_at: 2026-11-27 10:00:00+00:00
+    updated_at: 2026-11-27 10:00:00+00:00
+    category: null
+
+# --- Page 4: product-showcase (PL) ---
+- model: django_contentdb.content
+  pk: 1007
+  fields:
+    uid: c0001004-0001-4000-8000-000000001007
+    content:
+      document_configs: {}
+      tiles:
+        bb000901-0001-4000-8000-000000000001:
+          core_type: tile-hero
+          dye: 1
+          tile_align: center
+          title: "Sofa Dowodzenia Orion"
+          description: "<p>Flagowy model kolekcji Orion. Rama z kompozytu ceramicznego i poduszki komfortu przetestowane ciśnieniowo, z certyfikatem na sztuczną grawitację.</p>"
+          product_sku: "ENT-S001"
+          custom_buttons:
+            - label: "Zobacz produkt"
+              url: "/p/sofa-dowodzenia-orion"
+              type: "internal"
+        bb000902-0001-4000-8000-000000000001:
+          core_type: tile-hero
+          dye: 2
+          tile_align: left
+          title: "Sofa Modułowa Umbra"
+          description: "<p>Sofa modułowa stworzona na długie rejsy. Segmenty łączą się tytanowymi złączami, więc ułożysz ją tak, by pasowała do każdej kajuty.</p>"
+          product_sku: "ENT-S003"
+          custom_buttons:
+            - label: "Skonfiguruj"
+              url: "/p/sofa-modulowa-umbra"
+              type: "internal"
+        bb000903-0001-4000-8000-000000000001:
+          core_type: tile-hero
+          dye: 3
+          tile_align: right
+          title: "Fotel Dowodzenia Pokładu Lotniczego"
+          description: "<p>Stworzony na długie zmiany na pokładzie lotniczym, z podparciem lędźwi dopasowanym do wielogodzinnych wacht na stacji.</p>"
+          product_sku: "ENT-C001"
+          custom_buttons:
+            - label: "Kup teraz"
+              url: "/p/fotel-dowodzenia-pokladu-lotniczego"
+              type: "internal"
+      sections:
+        aa000901-0000-4000-8000-000000000001:
+          core_type: section-hero-slider
+          width: full_width
+        aa000902-0000-4000-8000-000000000001:
+          core_type: section-text
+          title: "Więcej propozycji"
+          width: container
+      tiles_order:
+        aa000901-0000-4000-8000-000000000001:
+          - bb000901-0001-4000-8000-000000000001
+        aa000902-0000-4000-8000-000000000001:
+          - bb000902-0001-4000-8000-000000000001
+          - bb000903-0001-4000-8000-000000000001
+      sections_order:
+        - aa000901-0000-4000-8000-000000000001
+        - aa000902-0000-4000-8000-000000000001
+    extension: null
+    meta:
+      title: "Wystawa produktów"
+      description: "Wybrane produkty z kafelkami powiązanymi z numerami SKU"
+      og_title: "Wystawa produktów"
+      og_description: "Polecane produkty z katalogu Entirius"
+    created_at: 2026-11-27 10:00:00+00:00
+    updated_at: 2026-11-27 10:00:00+00:00
+    category: null
+
+# product-showcase (PL) — published snapshot
+- model: django_contentdb.content
+  pk: 1008
+  fields:
+    uid: c0001004-0002-4000-8000-000000001008
+    content:
+      document_configs: {}
+      tiles:
+        bb000901-0001-4000-8000-000000000001:
+          core_type: tile-hero
+          dye: 1
+          tile_align: center
+          title: "Sofa Dowodzenia Orion"
+          description: "<p>Flagowy model kolekcji Orion. Rama z kompozytu ceramicznego i poduszki komfortu przetestowane ciśnieniowo, z certyfikatem na sztuczną grawitację.</p>"
+          product_sku: "ENT-S001"
+          custom_buttons:
+            - label: "Zobacz produkt"
+              url: "/p/sofa-dowodzenia-orion"
+              type: "internal"
+        bb000902-0001-4000-8000-000000000001:
+          core_type: tile-hero
+          dye: 2
+          tile_align: left
+          title: "Sofa Modułowa Umbra"
+          description: "<p>Sofa modułowa stworzona na długie rejsy. Segmenty łączą się tytanowymi złączami, więc ułożysz ją tak, by pasowała do każdej kajuty.</p>"
+          product_sku: "ENT-S003"
+          custom_buttons:
+            - label: "Skonfiguruj"
+              url: "/p/sofa-modulowa-umbra"
+              type: "internal"
+        bb000903-0001-4000-8000-000000000001:
+          core_type: tile-hero
+          dye: 3
+          tile_align: right
+          title: "Fotel Dowodzenia Pokładu Lotniczego"
+          description: "<p>Stworzony na długie zmiany na pokładzie lotniczym, z podparciem lędźwi dopasowanym do wielogodzinnych wacht na stacji.</p>"
+          product_sku: "ENT-C001"
+          custom_buttons:
+            - label: "Kup teraz"
+              url: "/p/fotel-dowodzenia-pokladu-lotniczego"
+              type: "internal"
+      sections:
+        aa000901-0000-4000-8000-000000000001:
+          core_type: section-hero-slider
+          width: full_width
+        aa000902-0000-4000-8000-000000000001:
+          core_type: section-text
+          title: "Więcej propozycji"
+          width: container
+      tiles_order:
+        aa000901-0000-4000-8000-000000000001:
+          - bb000901-0001-4000-8000-000000000001
+        aa000902-0000-4000-8000-000000000001:
+          - bb000902-0001-4000-8000-000000000001
+          - bb000903-0001-4000-8000-000000000001
+      sections_order:
+        - aa000901-0000-4000-8000-000000000001
+        - aa000902-0000-4000-8000-000000000001
+    extension: null
+    meta:
+      title: "Wystawa produktów"
+      description: "Wybrane produkty z kafelkami powiązanymi z numerami SKU"
+      og_title: "Wystawa produktów"
+      og_description: "Polecane produkty z katalogu Entirius"
+    created_at: 2026-11-27 10:00:00+00:00
+    updated_at: 2026-11-27 10:00:00+00:00
+    category: null
+
+# --- Page 5: blog (PL) ---
+- model: django_contentdb.content
+  pk: 1009
+  fields:
+    uid: c0001005-0001-4000-8000-000000001009
+    content:
+      document_configs: {}
+      tiles:
+        bb001001-0001-4000-8000-000000000001:
+          core_type: tile-hero
+          dye: 3
+          tile_align: left
+          title: "Blog Entirius"
+          description: "<p>Porady, poradniki i branżowe spostrzeżenia o nowoczesnym e-commerce.</p>"
+          custom_buttons:
+            - label: "Najnowsze artykuły"
+              url: "#blog-catalog"
+              type: "internal"
+        bb001002-0001-4000-8000-000000000001:
+          core_type: tile-txt-btn
+          title: "Bądź na bieżąco"
+          description: "<p>Zapisz się do newslettera, aby dostawać najnowsze wiadomości o e-commerce i aktualizacjach platformy.</p>"
+      sections:
+        aa001001-0000-4000-8000-000000000001:
+          core_type: section-hero-slider
+          width: full_width
+        aa001002-0000-4000-8000-000000000001:
+          core_type: section-text
+          width: container
+      tiles_order:
+        aa001001-0000-4000-8000-000000000001:
+          - bb001001-0001-4000-8000-000000000001
+        aa001002-0000-4000-8000-000000000001:
+          - bb001002-0001-4000-8000-000000000001
+      sections_order:
+        - aa001001-0000-4000-8000-000000000001
+        - aa001002-0000-4000-8000-000000000001
+    extension: null
+    meta:
+      title: "Blog"
+      description: "Czytaj najnowsze artykuły, poradniki i wskazówki"
+      og_title: "Blog Entirius"
+      og_description: "Porady i poradniki o nowoczesnym e-commerce"
+    created_at: 2026-11-27 10:00:00+00:00
+    updated_at: 2026-11-27 10:00:00+00:00
+    category: null
+
+# blog (PL) — published snapshot
+- model: django_contentdb.content
+  pk: 1010
+  fields:
+    uid: c0001005-0002-4000-8000-000000001010
+    content:
+      document_configs: {}
+      tiles:
+        bb001001-0001-4000-8000-000000000001:
+          core_type: tile-hero
+          dye: 3
+          tile_align: left
+          title: "Blog Entirius"
+          description: "<p>Porady, poradniki i branżowe spostrzeżenia o nowoczesnym e-commerce.</p>"
+          custom_buttons:
+            - label: "Najnowsze artykuły"
+              url: "#blog-catalog"
+              type: "internal"
+        bb001002-0001-4000-8000-000000000001:
+          core_type: tile-txt-btn
+          title: "Bądź na bieżąco"
+          description: "<p>Zapisz się do newslettera, aby dostawać najnowsze wiadomości o e-commerce i aktualizacjach platformy.</p>"
+      sections:
+        aa001001-0000-4000-8000-000000000001:
+          core_type: section-hero-slider
+          width: full_width
+        aa001002-0000-4000-8000-000000000001:
+          core_type: section-text
+          width: container
+      tiles_order:
+        aa001001-0000-4000-8000-000000000001:
+          - bb001001-0001-4000-8000-000000000001
+        aa001002-0000-4000-8000-000000000001:
+          - bb001002-0001-4000-8000-000000000001
+      sections_order:
+        - aa001001-0000-4000-8000-000000000001
+        - aa001002-0000-4000-8000-000000000001
+    extension: null
+    meta:
+      title: "Blog"
+      description: "Czytaj najnowsze artykuły, poradniki i wskazówki"
+      og_title: "Blog Entirius"
+      og_description: "Porady i poradniki o nowoczesnym e-commerce"
+    created_at: 2026-11-27 10:00:00+00:00
+    updated_at: 2026-11-27 10:00:00+00:00
+    category: null
+
+# --- Drafts ---
+- model: django_contentdb.draft
+  pk: 1001
+  fields:
+    content_type: 1
+    content: 1001
+    name: "Meble do życia na orbicie"
+    language: 2
+    created_at: 2026-11-27 10:00:00+00:00
+    access_rights:
+      - 1
+    channels: []
+- model: django_contentdb.draft
+  pk: 1002
+  fields:
+    content_type: 1
+    content: 1003
+    name: "O nas"
+    language: 2
+    created_at: 2026-11-27 10:00:00+00:00
+    access_rights:
+      - 1
+    channels: []
+- model: django_contentdb.draft
+  pk: 1003
+  fields:
+    content_type: 1
+    content: 1005
+    name: "Kontakt"
+    language: 2
+    created_at: 2026-11-27 10:00:00+00:00
+    access_rights:
+      - 1
+    channels: []
+- model: django_contentdb.draft
+  pk: 1004
+  fields:
+    content_type: 1
+    content: 1007
+    name: "Wystawa produktów"
+    language: 2
+    created_at: 2026-11-27 10:00:00+00:00
+    access_rights:
+      - 1
+    channels: []
+- model: django_contentdb.draft
+  pk: 1005
+  fields:
+    content_type: 1
+    content: 1009
+    name: "Blog"
+    language: 2
+    created_at: 2026-11-27 10:00:00+00:00
+    access_rights:
+      - 1
+    channels: []
+
+# --- Published ---
+- model: django_contentdb.published
+  pk: 1001
+  fields:
+    draft: 1001
+    content: 1002
+    created_at: 2026-11-27 10:00:00+00:00
+- model: django_contentdb.published
+  pk: 1002
+  fields:
+    draft: 1002
+    content: 1004
+    created_at: 2026-11-27 10:00:00+00:00
+- model: django_contentdb.published
+  pk: 1003
+  fields:
+    draft: 1003
+    content: 1006
+    created_at: 2026-11-27 10:00:00+00:00
+- model: django_contentdb.published
+  pk: 1004
+  fields:
+    draft: 1004
+    content: 1008
+    created_at: 2026-11-27 10:00:00+00:00
+- model: django_contentdb.published
+  pk: 1005
+  fields:
+    draft: 1005
+    content: 1010
+    created_at: 2026-11-27 10:00:00+00:00
+
+# --- Content sets (English draft + Polish draft) ---
+- model: django_contentdb.contentset
+  pk: 1001
+  fields:
+    uid: c5001001-0001-4000-8000-000000001001
+    created_at: 2026-11-27 10:00:00+00:00
+    updated_at: 2026-11-27 10:00:00+00:00
+- model: django_contentdb.contentset
+  pk: 1002
+  fields:
+    uid: c5001002-0001-4000-8000-000000001002
+    created_at: 2026-11-27 10:00:00+00:00
+    updated_at: 2026-11-27 10:00:00+00:00
+- model: django_contentdb.contentset
+  pk: 1003
+  fields:
+    uid: c5001003-0001-4000-8000-000000001003
+    created_at: 2026-11-27 10:00:00+00:00
+    updated_at: 2026-11-27 10:00:00+00:00
+- model: django_contentdb.contentset
+  pk: 1004
+  fields:
+    uid: c5001004-0001-4000-8000-000000001004
+    created_at: 2026-11-27 10:00:00+00:00
+    updated_at: 2026-11-27 10:00:00+00:00
+- model: django_contentdb.contentset
+  pk: 1005
+  fields:
+    uid: c5001005-0001-4000-8000-000000001005
+    created_at: 2026-11-27 10:00:00+00:00
+    updated_at: 2026-11-27 10:00:00+00:00
+- model: django_contentdb.drafttocontentset
+  pk: 1001
+  fields:
+    content_set: 1001
+    draft: 1
+- model: django_contentdb.drafttocontentset
+  pk: 1002
+  fields:
+    content_set: 1001
+    draft: 1001
+- model: django_contentdb.drafttocontentset
+  pk: 1003
+  fields:
+    content_set: 1002
+    draft: 2
+- model: django_contentdb.drafttocontentset
+  pk: 1004
+  fields:
+    content_set: 1002
+    draft: 1002
+- model: django_contentdb.drafttocontentset
+  pk: 1005
+  fields:
+    content_set: 1003
+    draft: 3
+- model: django_contentdb.drafttocontentset
+  pk: 1006
+  fields:
+    content_set: 1003
+    draft: 1003
+- model: django_contentdb.drafttocontentset
+  pk: 1007
+  fields:
+    content_set: 1004
+    draft: 11
+- model: django_contentdb.drafttocontentset
+  pk: 1008
+  fields:
+    content_set: 1004
+    draft: 1004
+- model: django_contentdb.drafttocontentset
+  pk: 1009
+  fields:
+    content_set: 1005
+    draft: 12
+- model: django_contentdb.drafttocontentset
+  pk: 1010
+  fields:
+    content_set: 1005
+    draft: 1005
+
+# --- Routes (re-declared to attach the Polish drafts) ---
+- model: django_contentdb.route
+  pk: 1
+  fields:
+    url: home
+    label: Home
+    placement: top
+    created_at: 2025-01-15 12:00:00+00:00
+    updated_at: 2025-01-15 12:00:00+00:00
+    drafts:
+      - 1
+      - 1001
+- model: django_contentdb.route
+  pk: 2
+  fields:
+    url: about
+    label: About Us
+    placement: top
+    created_at: 2025-01-15 12:00:00+00:00
+    updated_at: 2025-01-15 12:00:00+00:00
+    drafts:
+      - 2
+      - 1002
+- model: django_contentdb.route
+  pk: 3
+  fields:
+    url: contact
+    label: Contact
+    placement: top
+    created_at: 2025-01-15 12:00:00+00:00
+    updated_at: 2025-01-15 12:00:00+00:00
+    drafts:
+      - 3
+      - 1003
+- model: django_contentdb.route
+  pk: 9
+  fields:
+    url: product-showcase
+    label: Product Showcase
+    placement: top
+    created_at: 2026-03-21 10:00:00+00:00
+    updated_at: 2026-03-21 10:00:00+00:00
+    drafts:
+      - 11
+      - 1004
+- model: django_contentdb.route
+  pk: 10
+  fields:
+    url: blog
+    label: Blog
+    placement: top
+    created_at: 2025-02-01 10:00:00+00:00
+    updated_at: 2025-02-01 10:00:00+00:00
+    drafts:
+      - 12
+      - 1005
+
+# --- Footer (PL): draft body, published snapshot, draft, published, route, content set ---
+- model: django_contentdb.content
+  pk: 1011
+  fields:
+    uid: c0001011-0001-4000-8000-000000001011
+    content:
+      items:
+        - id: "foot-item-0001-0000-4000-8000-000000000001"
+          label: "Sklep"
+          display_as: "megamenu"
+          link_type: "url"
+          link_value: ""
+          icon: ""
+          color: ""
+          sort_order: 0
+          columns:
+            - id: "foot-col-0001-0001-4000-8000-000000000001"
+              type: "links"
+              heading: "Sklep"
+              sort_order: 0
+              links:
+                - id: "foot-link-0001-0001-4000-8000-000000000001"
+                  label: "Krzesła"
+                  link_type: "category"
+                  link_value: "krzesla"
+                  sort_order: 0
+                - id: "foot-link-0001-0002-4000-8000-000000000001"
+                  label: "Sofy"
+                  link_type: "category"
+                  link_value: "sofy"
+                  sort_order: 1
+                - id: "foot-link-0001-0003-4000-8000-000000000001"
+                  label: "Pufy"
+                  link_type: "category"
+                  link_value: "pufy"
+                  sort_order: 2
+                - id: "foot-link-0001-0004-4000-8000-000000000001"
+                  label: "Biuro"
+                  link_type: "category"
+                  link_value: "biuro"
+                  sort_order: 3
+                - id: "foot-link-0001-0005-4000-8000-000000000001"
+                  label: "Wyprzedaż"
+                  link_type: "category"
+                  link_value: "wyprzedaz"
+                  sort_order: 4
+        - id: "foot-item-0002-0000-4000-8000-000000000001"
+          label: "Pomoc"
+          display_as: "megamenu"
+          link_type: "url"
+          link_value: ""
+          icon: ""
+          color: ""
+          sort_order: 1
+          columns:
+            - id: "foot-col-0002-0001-4000-8000-000000000001"
+              type: "links"
+              heading: "Pomoc"
+              sort_order: 0
+              links:
+                - id: "foot-link-0002-0001-4000-8000-000000000001"
+                  label: "Kontakt"
+                  link_type: "page"
+                  link_value: "contact"
+                  sort_order: 0
+                - id: "foot-link-0002-0002-4000-8000-000000000001"
+                  label: "Prezentacja produktów"
+                  link_type: "page"
+                  link_value: "product-showcase"
+                  sort_order: 1
+        - id: "foot-item-0003-0000-4000-8000-000000000001"
+          label: "Firma"
+          display_as: "megamenu"
+          link_type: "url"
+          link_value: ""
+          icon: ""
+          color: ""
+          sort_order: 2
+          columns:
+            - id: "foot-col-0003-0001-4000-8000-000000000001"
+              type: "links"
+              heading: "Firma"
+              sort_order: 0
+              links:
+                - id: "foot-link-0003-0001-4000-8000-000000000001"
+                  label: "O nas"
+                  link_type: "page"
+                  link_value: "about"
+                  sort_order: 0
+                - id: "foot-link-0003-0002-4000-8000-000000000001"
+                  label: "Blog"
+                  link_type: "page"
+                  link_value: "blog"
+                  sort_order: 1
+    extension: null
+    meta: null
+    created_at: 2026-03-14 10:00:00+00:00
+    updated_at: 2026-03-14 10:00:00+00:00
+    category: null
+- model: django_contentdb.content
+  pk: 1012
+  fields:
+    uid: c0001011-0002-4000-8000-000000001012
+    content:
+      items:
+        - id: "foot-item-0001-0000-4000-8000-000000000001"
+          label: "Sklep"
+          display_as: "megamenu"
+          link_type: "url"
+          link_value: ""
+          icon: ""
+          color: ""
+          sort_order: 0
+          columns:
+            - id: "foot-col-0001-0001-4000-8000-000000000001"
+              type: "links"
+              heading: "Sklep"
+              sort_order: 0
+              links:
+                - id: "foot-link-0001-0001-4000-8000-000000000001"
+                  label: "Krzesła"
+                  link_type: "category"
+                  link_value: "krzesla"
+                  sort_order: 0
+                - id: "foot-link-0001-0002-4000-8000-000000000001"
+                  label: "Sofy"
+                  link_type: "category"
+                  link_value: "sofy"
+                  sort_order: 1
+                - id: "foot-link-0001-0003-4000-8000-000000000001"
+                  label: "Pufy"
+                  link_type: "category"
+                  link_value: "pufy"
+                  sort_order: 2
+                - id: "foot-link-0001-0004-4000-8000-000000000001"
+                  label: "Biuro"
+                  link_type: "category"
+                  link_value: "biuro"
+                  sort_order: 3
+                - id: "foot-link-0001-0005-4000-8000-000000000001"
+                  label: "Wyprzedaż"
+                  link_type: "category"
+                  link_value: "wyprzedaz"
+                  sort_order: 4
+        - id: "foot-item-0002-0000-4000-8000-000000000001"
+          label: "Pomoc"
+          display_as: "megamenu"
+          link_type: "url"
+          link_value: ""
+          icon: ""
+          color: ""
+          sort_order: 1
+          columns:
+            - id: "foot-col-0002-0001-4000-8000-000000000001"
+              type: "links"
+              heading: "Pomoc"
+              sort_order: 0
+              links:
+                - id: "foot-link-0002-0001-4000-8000-000000000001"
+                  label: "Kontakt"
+                  link_type: "page"
+                  link_value: "contact"
+                  sort_order: 0
+                - id: "foot-link-0002-0002-4000-8000-000000000001"
+                  label: "Prezentacja produktów"
+                  link_type: "page"
+                  link_value: "product-showcase"
+                  sort_order: 1
+        - id: "foot-item-0003-0000-4000-8000-000000000001"
+          label: "Firma"
+          display_as: "megamenu"
+          link_type: "url"
+          link_value: ""
+          icon: ""
+          color: ""
+          sort_order: 2
+          columns:
+            - id: "foot-col-0003-0001-4000-8000-000000000001"
+              type: "links"
+              heading: "Firma"
+              sort_order: 0
+              links:
+                - id: "foot-link-0003-0001-4000-8000-000000000001"
+                  label: "O nas"
+                  link_type: "page"
+                  link_value: "about"
+                  sort_order: 0
+                - id: "foot-link-0003-0002-4000-8000-000000000001"
+                  label: "Blog"
+                  link_type: "page"
+                  link_value: "blog"
+                  sort_order: 1
+    extension: null
+    meta: null
+    created_at: 2026-03-14 10:00:00+00:00
+    updated_at: 2026-03-14 10:00:00+00:00
+    category: null
+- model: django_contentdb.draft
+  pk: 1006
+  fields:
+    content_type: 7
+    content: 1011
+    name: "Stopka"
+    language: 2
+    is_system: true
+    created_at: 2026-03-14 10:00:00+00:00
+    access_rights:
+      - 1
+    channels: []
+- model: django_contentdb.published
+  pk: 1006
+  fields:
+    draft: 1006
+    content: 1012
+    created_at: 2026-03-14 10:00:00+00:00
+- model: django_contentdb.route
+  pk: 13
+  fields:
+    url: layout-extender-footer
+    label: Footer
+    placement: bottom
+    created_at: 2026-03-15 10:00:00+00:00
+    updated_at: 2026-03-15 10:00:00+00:00
+    drafts:
+      - 10
+      - 1006
+- model: django_contentdb.contentset
+  pk: 1006
+  fields:
+    uid: c5001006-0001-4000-8000-000000001006
+    created_at: 2026-03-14 10:00:00+00:00
+    updated_at: 2026-03-14 10:00:00+00:00
+- model: django_contentdb.drafttocontentset
+  pk: 1011
+  fields:
+    content_set: 1006
+    draft: 10
+- model: django_contentdb.drafttocontentset
+  pk: 1012
+  fields:
+    content_set: 1006
+    draft: 1006

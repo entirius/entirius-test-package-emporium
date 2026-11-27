@@ -61,6 +61,7 @@ admin API (CRUD); runs as an external consumer against a running backend seeded 
 │   └── contentdb/  pricemanager/  qms/  faq/  deliverypoints/  agreements/  contact_forms/
 ├── package/                # Emporium demo dataset (CSV; see package/README.md)
 ├── fixtures/               # Django YAML fixtures (loaddata)
+│                           # django_contentdb.pl.cfg.yaml: Polish CMS pages, reserved pks 1001+ (docs/harness.md)
 │   ├── mail/               # hand-written .eml: replies, autoresponder, opt-outs, DSN hard/soft, duplicate
 │   ├── siteintel/          # anonymised PSI/URLScan recordings (psi/, urlscan/) + synthetic sites/{good,slow,broken}
 │   └── lookup/             # Calibration set: pim_products.json, atlas_products.json,
@@ -76,6 +77,7 @@ admin API (CRUD); runs as an external consumer against a running backend seeded 
 │   ├── seed-access.py               # seed.sh Step 3e — role staff users (docs/configuration.md); Step 4b imports legacy keys
 │   ├── seed-crm.py                  # seed.sh Step 4c — CRM config: mailboxes of manager/editor, event map, fields, deals
 │   ├── seed-comfy.py                # seed.sh Step 4d — Enricher picture checks demo: two comfy workers, results, a derived picture
+│   ├── seed-cookie-banner.py        # seed.sh Step 6 — opt-in cookie_banner fixture, completed to every channel language, published
 │   ├── secret_scan.py               # stdin → counts of ent_api_ tokens + legacy fixture keys (never a match); exit 1 on any
 │   └── seed-lookup.py               # seed.sh Step 6z — loads fixtures/lookup/, backfills, seeds one proposal
 ├── tests/                  # pytest for scripts/ (`uv run --extra e2e pytest tests/`)

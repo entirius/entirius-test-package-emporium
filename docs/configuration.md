@@ -39,6 +39,10 @@ staff, not superuser, each with a `Customer` row so the CMS login works (`script
 `viewer` Ewa Zielinska, `accessadmin` Marek Lewandowski, `norole` Ola Wojcik), so owners and salespeople show as
 people; `admin` keeps none.
 
+Storefront demo customer (seed Step 3b, dev defaults): `demo@example.com` / `Demo1234!!`, the account the storefront's
+"Fill test data" button signs in with (`utils/validation/auth.schema.ts`). A verified `Customer` (language en) whose
+username is its e-mail, as signup creates it; the seed resets the password on every run. No saved address.
+
 Channel auto-discovery scans `test_package_path` for `products--{channel}.csv` filenames.
 Point `test_package_path` at any directory with the standard CSV layout to switch datasets.
 

@@ -10,6 +10,7 @@ import requests
 from behave import then, when
 
 from entirius_tests.assertions import extract_items
+from entirius_tests.stock_alerts import service_shell
 
 
 @when('I GET the ContentDB endpoint "{path}"')
@@ -261,3 +262,41 @@ def step_response_data_list_contains(context, text):
     assert isinstance(payload, list) and payload, f"Expected non-empty data list, got: {context.response_data}"
     joined = " | ".join(str(item) for item in payload)
     assert text in joined, f"Expected '{text}' in data list, got: {payload}"
+
+
+# Content.delete() refuses the last draft of a protected route (home), counted per route, not per language. The seed
+# has a home draft in English and one in Polish, so the English one is the last only after the Polish one is gone:
+# the service shell removes it, tries the delete and rolls everything back - nothing is committed, the seed stays whole.
+_LAST_HOME_DELETE = """
+from django.db import transaction
+from rest_framework.exceptions import ValidationError
+from django_contentdb.models import Content
+
+class Rollback(Exception):
+    pass
+
+try:
+    with transaction.atomic():
+        keep = Content.objects.get(uid="{uid}")
+        for other in Content.objects.filter(draft__routes__url="home").exclude(pk=keep.pk):
+            other.delete(bypass=True)
+        try:
+            keep.delete()
+            print("DELETED")
+        except ValidationError as exc:
+            print("REFUSED", exc.detail)
+        raise Rollback
+except Rollback:
+    pass
+"""
+
+
+@when('every other home draft is deleted and "{uid}" is tried, in a transaction that is rolled back')
+def step_delete_last_home_draft(context, uid):
+    context.shell_output = service_shell(_LAST_HOME_DELETE.format(uid=uid))
+
+
+@then('the deletion should be refused with "{text}"')
+def step_deletion_refused(context, text):
+    out = context.shell_output
+    assert "REFUSED" in out and text in out, f"Expected the delete to be refused with '{text}', got: {out!r}"

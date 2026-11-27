@@ -16,7 +16,7 @@ Which tag selects what (`make bdd TAGS=@tag`), and which tags need more than a s
 | `@admin`, `@pim-admin`, `@v2`, `@crud` | Authenticated admin API tests |
 | `@suppliers` | Supplier feeds, mapping, delta sync |
 | `@access` | Access gate: roles, refusals, grants, audit, staff accounts, application tokens, legacy keys per channel, pinned erase (re-runnable) |
-| `@cookie-banner` | Public cookie banner (`features/agreements/cookie_banner.feature`): banner with categories and revision, anonymous decisions; re-runnable, needs the banner the seed publishes (`scripts/seed-cookie-banner.py`) |
+| `@cookie-banner` | Public cookie banner (`features/agreements/cookie_banner.feature`): banner with categories and revision, anonymous decisions; re-runnable, needs the banner the seed publishes (agreements `publish_cookie_banner`) |
 | `@spec-first` | Scenarios written ahead of step implementation — excluded from `make test`/`make bdd` |
 
 ## Tags with preconditions

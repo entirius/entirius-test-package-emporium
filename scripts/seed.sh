@@ -396,7 +396,9 @@ fi
 # Agreements module fixtures + sync + clause sets + publish
 if guard "Step 6: Agreements" django_agreements; then
     docker exec -w "$SVC_DIR" "$CONTAINER" bash -c "python manage.py loaddata default_agreements"
-    docker exec -w "$SVC_DIR" "$CONTAINER" bash -c "python manage.py loaddata legal_pages"
+    # agreements with `load_legal_pages` attach each text to its language by ISO code; a plain loaddata ties them
+    # to language pks (3 = DE there, ES here). Older agreements releases have only the fixture.
+    docker exec -w "$SVC_DIR" "$CONTAINER" bash -c "python manage.py help load_legal_pages >/dev/null 2>&1 && python manage.py load_legal_pages || python manage.py loaddata legal_pages"
     echo "Syncing agreement channels..."
     docker exec -w "$SVC_DIR" "$CONTAINER" bash -c "python manage.py sync_agreement_channels"
     echo "Loading agreement clause sets..."

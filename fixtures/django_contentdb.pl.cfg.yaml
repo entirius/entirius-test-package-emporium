@@ -11,8 +11,12 @@
 # Routes 1, 2, 3, 9, 10 are declared again (same fields as django_contentdb.cfg.yaml) only to attach the
 # Polish drafts: Route.drafts is the owning side of the M2M. Loaded after django_contentdb.cfg.yaml.
 #
-# Header/footer layout extenders have no Polish variant: the storefront asks for the footer without a language
-# and reads the first answer, so a second footer draft would be picked at random. See docs/harness.md.
+# Polish footer (layout extender `footer`, language PL): Content 1011 (draft body) / 1012 (published snapshot),
+# Draft 1006, Published 1006, ContentSet 1006, DraftToContentSet 1011-1012; Route 13 is declared again to attach
+# the draft. Same columns and links as the English footer, category links in the Polish url keys. Its Content is
+# dated BEFORE the English footer's (2026-03-15): a storefront that does not pick the footer by language reads the
+# newest answer first and keeps the English one; one that does shows each visitor their own. The header
+# (megamenu) layout extender has no Polish variant.
 # =========================================================================
 
 # --- Page 1: home (PL) ---
@@ -960,3 +964,246 @@
     drafts:
       - 12
       - 1005
+
+# --- Footer (PL): draft body, published snapshot, draft, published, route, content set ---
+- model: django_contentdb.content
+  pk: 1011
+  fields:
+    uid: c0001011-0001-4000-8000-000000001011
+    content:
+      items:
+        - id: "foot-item-0001-0000-4000-8000-000000000001"
+          label: "Sklep"
+          display_as: "megamenu"
+          link_type: "url"
+          link_value: ""
+          icon: ""
+          color: ""
+          sort_order: 0
+          columns:
+            - id: "foot-col-0001-0001-4000-8000-000000000001"
+              type: "links"
+              heading: "Sklep"
+              sort_order: 0
+              links:
+                - id: "foot-link-0001-0001-4000-8000-000000000001"
+                  label: "Krzesła"
+                  link_type: "category"
+                  link_value: "krzesla"
+                  sort_order: 0
+                - id: "foot-link-0001-0002-4000-8000-000000000001"
+                  label: "Sofy"
+                  link_type: "category"
+                  link_value: "sofy"
+                  sort_order: 1
+                - id: "foot-link-0001-0003-4000-8000-000000000001"
+                  label: "Pufy"
+                  link_type: "category"
+                  link_value: "pufy"
+                  sort_order: 2
+                - id: "foot-link-0001-0004-4000-8000-000000000001"
+                  label: "Biuro"
+                  link_type: "category"
+                  link_value: "biuro"
+                  sort_order: 3
+                - id: "foot-link-0001-0005-4000-8000-000000000001"
+                  label: "Wyprzedaż"
+                  link_type: "category"
+                  link_value: "wyprzedaz"
+                  sort_order: 4
+        - id: "foot-item-0002-0000-4000-8000-000000000001"
+          label: "Pomoc"
+          display_as: "megamenu"
+          link_type: "url"
+          link_value: ""
+          icon: ""
+          color: ""
+          sort_order: 1
+          columns:
+            - id: "foot-col-0002-0001-4000-8000-000000000001"
+              type: "links"
+              heading: "Pomoc"
+              sort_order: 0
+              links:
+                - id: "foot-link-0002-0001-4000-8000-000000000001"
+                  label: "Kontakt"
+                  link_type: "page"
+                  link_value: "contact"
+                  sort_order: 0
+                - id: "foot-link-0002-0002-4000-8000-000000000001"
+                  label: "Prezentacja produktów"
+                  link_type: "page"
+                  link_value: "product-showcase"
+                  sort_order: 1
+        - id: "foot-item-0003-0000-4000-8000-000000000001"
+          label: "Firma"
+          display_as: "megamenu"
+          link_type: "url"
+          link_value: ""
+          icon: ""
+          color: ""
+          sort_order: 2
+          columns:
+            - id: "foot-col-0003-0001-4000-8000-000000000001"
+              type: "links"
+              heading: "Firma"
+              sort_order: 0
+              links:
+                - id: "foot-link-0003-0001-4000-8000-000000000001"
+                  label: "O nas"
+                  link_type: "page"
+                  link_value: "about"
+                  sort_order: 0
+                - id: "foot-link-0003-0002-4000-8000-000000000001"
+                  label: "Blog"
+                  link_type: "page"
+                  link_value: "blog"
+                  sort_order: 1
+    extension: null
+    meta: null
+    created_at: 2026-03-14 10:00:00+00:00
+    updated_at: 2026-03-14 10:00:00+00:00
+    category: null
+- model: django_contentdb.content
+  pk: 1012
+  fields:
+    uid: c0001011-0002-4000-8000-000000001012
+    content:
+      items:
+        - id: "foot-item-0001-0000-4000-8000-000000000001"
+          label: "Sklep"
+          display_as: "megamenu"
+          link_type: "url"
+          link_value: ""
+          icon: ""
+          color: ""
+          sort_order: 0
+          columns:
+            - id: "foot-col-0001-0001-4000-8000-000000000001"
+              type: "links"
+              heading: "Sklep"
+              sort_order: 0
+              links:
+                - id: "foot-link-0001-0001-4000-8000-000000000001"
+                  label: "Krzesła"
+                  link_type: "category"
+                  link_value: "krzesla"
+                  sort_order: 0
+                - id: "foot-link-0001-0002-4000-8000-000000000001"
+                  label: "Sofy"
+                  link_type: "category"
+                  link_value: "sofy"
+                  sort_order: 1
+                - id: "foot-link-0001-0003-4000-8000-000000000001"
+                  label: "Pufy"
+                  link_type: "category"
+                  link_value: "pufy"
+                  sort_order: 2
+                - id: "foot-link-0001-0004-4000-8000-000000000001"
+                  label: "Biuro"
+                  link_type: "category"
+                  link_value: "biuro"
+                  sort_order: 3
+                - id: "foot-link-0001-0005-4000-8000-000000000001"
+                  label: "Wyprzedaż"
+                  link_type: "category"
+                  link_value: "wyprzedaz"
+                  sort_order: 4
+        - id: "foot-item-0002-0000-4000-8000-000000000001"
+          label: "Pomoc"
+          display_as: "megamenu"
+          link_type: "url"
+          link_value: ""
+          icon: ""
+          color: ""
+          sort_order: 1
+          columns:
+            - id: "foot-col-0002-0001-4000-8000-000000000001"
+              type: "links"
+              heading: "Pomoc"
+              sort_order: 0
+              links:
+                - id: "foot-link-0002-0001-4000-8000-000000000001"
+                  label: "Kontakt"
+                  link_type: "page"
+                  link_value: "contact"
+                  sort_order: 0
+                - id: "foot-link-0002-0002-4000-8000-000000000001"
+                  label: "Prezentacja produktów"
+                  link_type: "page"
+                  link_value: "product-showcase"
+                  sort_order: 1
+        - id: "foot-item-0003-0000-4000-8000-000000000001"
+          label: "Firma"
+          display_as: "megamenu"
+          link_type: "url"
+          link_value: ""
+          icon: ""
+          color: ""
+          sort_order: 2
+          columns:
+            - id: "foot-col-0003-0001-4000-8000-000000000001"
+              type: "links"
+              heading: "Firma"
+              sort_order: 0
+              links:
+                - id: "foot-link-0003-0001-4000-8000-000000000001"
+                  label: "O nas"
+                  link_type: "page"
+                  link_value: "about"
+                  sort_order: 0
+                - id: "foot-link-0003-0002-4000-8000-000000000001"
+                  label: "Blog"
+                  link_type: "page"
+                  link_value: "blog"
+                  sort_order: 1
+    extension: null
+    meta: null
+    created_at: 2026-03-14 10:00:00+00:00
+    updated_at: 2026-03-14 10:00:00+00:00
+    category: null
+- model: django_contentdb.draft
+  pk: 1006
+  fields:
+    content_type: 7
+    content: 1011
+    name: "Stopka"
+    language: 2
+    is_system: true
+    created_at: 2026-03-14 10:00:00+00:00
+    access_rights:
+      - 1
+    channels: []
+- model: django_contentdb.published
+  pk: 1006
+  fields:
+    draft: 1006
+    content: 1012
+    created_at: 2026-03-14 10:00:00+00:00
+- model: django_contentdb.route
+  pk: 13
+  fields:
+    url: layout-extender-footer
+    label: Footer
+    placement: bottom
+    created_at: 2026-03-15 10:00:00+00:00
+    updated_at: 2026-03-15 10:00:00+00:00
+    drafts:
+      - 10
+      - 1006
+- model: django_contentdb.contentset
+  pk: 1006
+  fields:
+    uid: c5001006-0001-4000-8000-000000001006
+    created_at: 2026-03-14 10:00:00+00:00
+    updated_at: 2026-03-14 10:00:00+00:00
+- model: django_contentdb.drafttocontentset
+  pk: 1011
+  fields:
+    content_set: 1006
+    draft: 10
+- model: django_contentdb.drafttocontentset
+  pk: 1012
+  fields:
+    content_set: 1006
+    draft: 1006

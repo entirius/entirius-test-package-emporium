@@ -21,13 +21,18 @@ In the entirius-zeno harness:
 `fixtures/django_contentdb.pl.cfg.yaml` (loaded right after it, `seed.sh` Step 2) adds a Polish draft + published
 snapshot for the pages home, about, contact, product-showcase and blog landing. The Polish draft shares the English
 page's route and is tied to it by a content set (the storefront picks the draft by the visitor's `lg`).
-Reserved pks: Content 1001-1010, Draft / Published / ContentSet 1001-1005, DraftToContentSet 1001-1010 (900-917 belong
+Reserved pks: Content 1001-1012, Draft / Published / ContentSet 1001-1006, DraftToContentSet 1001-1012 (900-917 belong
 to the django-agreements legal pages). The routes of the five pages are declared again in that file only to attach the
 Polish drafts. The home page's title (draft name, shown as the page heading, and `meta.title`) is a shop tagline in both
 languages. The BDD ContentDB steps always pass `language=EN`, so the Polish drafts do not disturb them.
 
-Header and footer layout extenders stay English only: the storefront reads the footer without a `language` query and
-takes the first answer, so a Polish footer draft would be picked at random. It needs a storefront change first.
+The footer layout extender has a Polish draft too (Content 1011/1012, Draft / Published / ContentSet 1006,
+DraftToContentSet 1011-1012; route 13 declared again to attach it): same columns and links, category links in the Polish
+url keys (`krzesla`, `sofy`, `pufy`, `biuro`, `wyprzedaz`). A storefront that picks the footer by the visitor's language
+shows each visitor their own; an older one reads the newest answer first, so the Polish footer's Content is dated
+2026-03-14, a day before the English one (2026-03-15), and the English footer stays first for it. The header (megamenu)
+stays English only. On a database that is already seeded, load only the new records (`loaddata` of the part of the file
+from the `# --- Footer (PL)` comment on) instead of reseeding.
 
 ## One-shot scenarios
 

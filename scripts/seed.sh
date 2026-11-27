@@ -306,6 +306,22 @@ print('testuser', 'created' if created else 'reset')
 \""
 fi
 
+if guard "Step 3b: Demo Storefront Customer" django_accounts; then
+    # The customer the storefront's "Fill test data" button signs in (utils/validation/auth.schema.ts: dummy_login_defaults);
+    # username = e-mail, as signup creates it: customer/tokens/ authenticates the posted e-mail as the username.
+    docker exec -w "$SVC_DIR" "$CONTAINER" bash -c "python manage.py shell -c \"
+from django.contrib.auth.models import User
+from django_accounts.models import Customer
+from django_regional.models import Language
+from allauth.account.models import EmailAddress
+u, created = User.objects.get_or_create(username='demo@example.com', defaults={'email': 'demo@example.com', 'first_name': 'John', 'last_name': 'Doe'})
+u.set_password('Demo1234!!'); u.is_active = True; u.save()
+Customer.objects.update_or_create(user=u, defaults={'is_active': True, 'is_verified': True, 'language': Language.objects.get(iso2__iexact='EN')})
+EmailAddress.objects.update_or_create(user=u, email=u.email, defaults={'verified': True, 'primary': True})
+print('demo customer', 'created' if created else 'reset')
+\""
+fi
+
 if guard "Step 3c: Suppliers E2E Prep" django_suppliers; then
     # Preset suppliers (incl. "novatrade") + anchor product for the @suppliers scenarios;
     # without it the suite depends on suppliers pre-existing in the environment.

@@ -35,6 +35,7 @@ FIXTURES_DIR = Path("/entirius/test-package/fixtures/lookup")
 CHANNEL = "default-europe"
 FEATURE_SET = "furniture"
 SOURCE_IDXS = ["atl-lookup-a", "atl-lookup-b"]
+BRAND_LANGUAGES = ("en", "pl", "es", "de")  # the package's languages (attributes--*.csv headers)
 LEGACY_SKU_PREFIX = "LKP-PIM-"  # SKUs of databases seeded before the merchant-style ones
 # Reserved exact_dup indices (both documented here so seed-lookup.py and the .feature file agree —
 # a BDD step comment cannot import a Python constant, so it names the constant instead):
@@ -71,14 +72,19 @@ def _brand_attribute_idx(brand: str) -> str:
 
 
 def _ensure_brand_attributes(pim_products: list[dict]) -> str:
+    """A brand name is the same in every language; the options filter has no fallback to `en`."""
     from django_pim.models import Attribute, Feature
 
     brand_feature = Feature.objects.get(idx="brand")
     brands = sorted({p["brand"] for p in pim_products})
     for brand in brands:
-        Attribute.objects.get_or_create(
+        attribute, _ = Attribute.objects.get_or_create(
             feature=brand_feature, idx=_brand_attribute_idx(brand), defaults={"name_t9n": {"en": brand}}
         )
+        missing = {lang: brand for lang in BRAND_LANGUAGES if not attribute.name_t9n.get(lang)}
+        if missing:
+            attribute.name_t9n = {**attribute.name_t9n, **missing}
+            attribute.save(update_fields=["name_t9n"])
     return f"brand attributes: {len(brands)} ready"
 
 

@@ -15,6 +15,20 @@ In the entirius-zeno harness:
 - `scripts/secret_scan.py --fixtures fixtures` reads text on stdin (service and worker logs, a Redis key list) and
   counts access tokens and legacy fixture keys in it, never printing a match; exit 1 on any.
 
+## ContentDB pages in Polish
+
+`fixtures/django_contentdb.cfg.yaml` holds the English CMS pages and the header/footer layout extenders;
+`fixtures/django_contentdb.pl.cfg.yaml` (loaded right after it, `seed.sh` Step 2) adds a Polish draft + published
+snapshot for the pages home, about, contact, product-showcase and blog landing. The Polish draft shares the English
+page's route and is tied to it by a content set (the storefront picks the draft by the visitor's `lg`).
+Reserved pks: Content 1001-1010, Draft / Published / ContentSet 1001-1005, DraftToContentSet 1001-1010 (900-917 belong
+to the django-agreements legal pages). The routes of the five pages are declared again in that file only to attach the
+Polish drafts. The home page's title (draft name, shown as the page heading, and `meta.title`) is a shop tagline in both
+languages. The BDD ContentDB steps always pass `language=EN`, so the Polish drafts do not disturb them.
+
+Header and footer layout extenders stay English only: the storefront reads the footer without a `language` query and
+takes the first answer, so a Polish footer draft would be picked at random. It needs a storefront change first.
+
 ## One-shot scenarios
 
 `@lookup-oneshot`, `@leads-oneshot` (incl. the `@funnel` feature), `@communicator-oneshot` and `@toolbox-oneshot`

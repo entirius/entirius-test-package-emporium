@@ -61,6 +61,7 @@ admin API (CRUD); runs as an external consumer against a running backend seeded 
 │   └── contentdb/  pricemanager/  qms/  faq/  deliverypoints/  agreements/  contact_forms/
 ├── package/                # Emporium demo dataset (CSV; see package/README.md)
 ├── fixtures/               # Django YAML fixtures (loaddata)
+│                           # django_contentdb.pl.cfg.yaml: Polish CMS pages, reserved pks 1001+ (docs/harness.md)
 │   ├── mail/               # hand-written .eml: replies, autoresponder, opt-outs, DSN hard/soft, duplicate
 │   ├── siteintel/          # anonymised PSI/URLScan recordings (psi/, urlscan/) + synthetic sites/{good,slow,broken}
 │   └── lookup/             # Calibration set: pim_products.json, atlas_products.json,

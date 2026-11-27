@@ -235,6 +235,7 @@ FIXTURE_FILES=(
     "django_checkout.cfg.yaml"
     "django_checkout.discounts.comprehensive.yaml"
     "django_contentdb.cfg.yaml"
+    "django_contentdb.pl.cfg.yaml"
     "django_matrix.cfg.yaml"
     "django_accounts.cfg.yaml"
     "django_deliverypoints.cfg.yaml"

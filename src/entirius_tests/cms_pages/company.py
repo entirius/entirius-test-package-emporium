@@ -27,6 +27,11 @@ class CompanyPage:
         self.page.get_by_test_id(f"company-tab-{tab}").click()
 
     def create_customer_button(self) -> Locator:
+        """The won-stage action. A CRM card (leads >= 0.5.0) keeps it in the "more" menu, which this opens; call it
+        once per `open()`."""
+        more = self.page.get_by_test_id("company-more")
+        if more.count():
+            more.click()
         return self.page.get_by_test_id("company-create-customer")
 
     def expect_open(self) -> None:

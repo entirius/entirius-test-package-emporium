@@ -38,4 +38,7 @@ class ThreadPage:
         expect(buttons.last).to_be_visible(timeout=TIMEOUT_MS)
         pending = buttons.count()
         buttons.last.click()
+        # A confirmed opt-out stops every mail to the contact, so the CMS asks once more.
+        self.taps += 1
+        self.page.get_by_test_id("confirm-optout-yes").click()
         expect(buttons).to_have_count(pending - 1, timeout=TIMEOUT_MS)

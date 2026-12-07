@@ -3,7 +3,7 @@
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
 """CRM approvals (`/crm/approvals`, desktop): drafts of every channel, one row per draft (`data-approval`),
-bulk approve and reject."""
+bulk approve (confirmed in a dialog) and reject."""
 
 from __future__ import annotations
 
@@ -30,5 +30,6 @@ class ApprovalsPage:
         for message_id in message_ids:
             self.row(message_id).get_by_role("checkbox").check()
         self.page.get_by_test_id("approvals-approve").click()
+        self.page.get_by_test_id("approvals-approve-confirm").click()  # the dialog names drafts of a held mailbox
         for message_id in message_ids:
             expect(self.row(message_id)).to_be_hidden(timeout=TIMEOUT_MS)

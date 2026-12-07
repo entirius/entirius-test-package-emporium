@@ -391,7 +391,8 @@ def test_C23_optout_confirm_from_thread(admin_page: Page, api: ApiClient):
 
 
 def test_N01_high_notification_in_bar(admin_page: Page, api: ApiClient):
-    company = _company(api, "example-shop-4.test")
+    # A company without an owner: the reply of an owned one (seed-crm.py OWNERS) notifies its owner, not the admin.
+    company = _company(api, "example-shop-6.test")
     _reply(api, _send(api, _communicate(api, company, requires_review=False)), "reply_plain.eml")
     admin_page.goto(admin_page.url)
     bar = NotificationBar(admin_page)

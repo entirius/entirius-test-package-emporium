@@ -36,10 +36,17 @@ class InboxPage:
         self.page.get_by_test_id("review-send").click()
 
     def expect_scheduled(self) -> None:
-        expect(self.page.get_by_test_id("review-scheduled")).to_be_visible(timeout=TIMEOUT_MS)
+        """Send confirms in place: one line above the next draft (or the empty state) for a few seconds."""
+        expect(self.page.get_by_test_id("review-confirmation")).to_contain_text("Accepted", timeout=TIMEOUT_MS)
 
     def expect_empty_with_scheduled(self) -> None:
         empty = self.page.get_by_test_id("inbox-empty")
+        # On a phone Review is a screen of its own: after the last draft it shows its empty state with the way back.
+        back = self.page.get_by_test_id("review-empty-inbox")
+        expect(empty.or_(back).first).to_be_visible(timeout=TIMEOUT_MS)
+        if not empty.is_visible():
+            self.taps += 1
+            back.click()
         expect(empty).to_be_visible(timeout=TIMEOUT_MS)
         # the tests close the send window: a closed window names its hours, never a clock (FIX-17b item 14)
         expect(empty).to_contain_text("scheduled, waiting for the send window (")

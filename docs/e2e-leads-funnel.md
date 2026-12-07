@@ -21,7 +21,7 @@ Page objects:
 |---|---|
 | `LeadsImportPage` | CSV import dialog |
 | `BoardPage` | leads board: search, card per stage |
-| `CompanyPage` | company card and its tabs (`intel`), create-customer action |
+| `CompanyPage` | company card and its five tabs (intel inside `overview`), create-customer action (in the "more" menu of a CRM card), timeline, tasks, hand-written mail |
 | `InboxPage` | Inbox and Review: open a draft, send, scheduled state, horizontal scroll check |
 | `ThreadPage` | company thread: outbound status, reply, opt-out confirm |
 | `NotificationBar` | unread badge, rows by title and severity, open a row |
@@ -32,7 +32,7 @@ Page objects:
 
 | Test | Runs on | Proves |
 |---|---|---|
-| `test_funnel_steps_1_to_7` | desktop | CSV upload in the CMS lands on the board in `new`; Intel tab shows the desktop score; then steps 3–7 |
+| `test_funnel_steps_1_to_7` | desktop | CSV upload in the CMS lands on the board in `new`; the Overview tab's intel analysis shows the desktop score; then steps 3–7 |
 | `test_funnel_steps_3_to_7` | phone, desktop | accept a draft in ≤ 3 taps, sent status in the thread, reply shown, tapping the notification jumps to the company thread and drops the badge by one |
 | `test_C07_accept_from_inbox_schedules` | phone, desktop | an accepted draft is `approved` with a future `scheduled_at`; the Inbox shows the next slot |
 | `test_C31_send_now_moves_scheduled_at` | desktop | at 1280 px with the sidebar open Send now is on screen, the row names the company and the slot the policy will use; Send now moves `scheduled_at` only and sends nothing; the beat sends it |

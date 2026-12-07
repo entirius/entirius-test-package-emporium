@@ -34,6 +34,16 @@ shows each visitor their own; an older one reads the newest answer first, so the
 stays English only. On a database that is already seeded, load only the new records (`loaddata` of the part of the file
 from the `# --- Footer (PL)` comment on) instead of reseeding.
 
+## AI studio seeds
+
+`seed.sh` Step 4e loads the service's own AI studio seeds from `$SVC_DIR/fixtures/common/`: `enrichment_workers.json`
+(product writer, tagger, image and gallery image workers with their templates), `article_workflow.json` (the article
+workflow, its step workers and templates) and `profile_demo.json` (company profile, version 1). A file the service does
+not ship is skipped with a `skipped:` line. The step runs on the fresh database right after the package import and
+before Step 4d: the files carry explicit pks, so workers or templates the ORM made first (`seed-comfy.py`) would be
+overwritten, and `profile_demo.json` writes the profile past the profile service, which only an empty database takes.
+Loading them again by hand on a seeded database replaces the comfy demo workers and any profile saved since.
+
 ## One-shot scenarios
 
 `@lookup-oneshot`, `@leads-oneshot` (incl. the `@funnel` feature), `@communicator-oneshot` and `@toolbox-oneshot`

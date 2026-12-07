@@ -31,3 +31,26 @@ def test_thumbnails_run_after_the_product_import():
     plan = _plan(f"{PIM_ONLY} django_pim_csv")
     assert "seed: plan import 5 Products run" in plan
     assert "seed: plan import 7c Thumbnails run" in plan
+
+
+def _seed_plan(apps: str) -> list[str]:
+    seed = SCRIPT.with_name("seed.sh")
+    result = subprocess.run(
+        ["/bin/bash", str(seed), "--dry-run"],
+        env={"SEED_APPS": apps, "PATH": "/usr/bin:/bin"},
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    return result.stdout.splitlines()
+
+
+def test_ai_studio_seeds_load_before_the_comfy_demo():
+    """The service's AI studio seeds carry explicit pks: workers the ORM made earlier would be overwritten."""
+    plan = _seed_plan(f"{PIM_ONLY} django_enrichment")
+    seeds = plan.index("seed: plan Step 4e: AI Studio Seeds run")
+    assert seeds < plan.index("seed: plan Step 4d: Enricher Picture Checks Demo run")
+
+
+def test_ai_studio_seeds_skip_without_enrichment():
+    assert "seed: plan Step 4e: AI Studio Seeds skip (django_enrichment not enabled)" in _seed_plan(PIM_ONLY)

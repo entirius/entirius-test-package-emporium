@@ -2,7 +2,8 @@
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
-"""CRM company card (`/crm/companies/<id>?tab=`): header, actions, tabs, the CRM tabs and the hand-written mail."""
+"""CRM company card (`/crm/companies/<id>?tab=`): header, actions, the five tabs (overview, timeline, deals, tasks,
+contacts; the intel analysis is part of overview, `?tab=intel` lands there) and the hand-written mail."""
 
 from __future__ import annotations
 
@@ -27,6 +28,11 @@ class CompanyPage:
         self.page.get_by_test_id(f"company-tab-{tab}").click()
 
     def create_customer_button(self) -> Locator:
+        """The won-stage action. A CRM card (leads >= 0.5.0) keeps it in the "more" menu, which this opens; call it
+        once per `open()`."""
+        more = self.page.get_by_test_id("company-more")
+        if more.count():
+            more.click()
         return self.page.get_by_test_id("company-create-customer")
 
     def expect_open(self) -> None:

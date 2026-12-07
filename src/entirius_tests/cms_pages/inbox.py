@@ -2,7 +2,7 @@
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
-"""CRM Inbox and Review screens (`/crm/inbox`, `/crm/inbox/<id>`)."""
+"""Outreach Inbox and Review screens (`/outreach/inbox`, `/outreach/inbox/<id>`)."""
 
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ class InboxPage:
 
     def open(self) -> None:
         """Navigation into the Inbox — not a tap."""
-        self.page.goto(f"{CMS_BASE_URL}/crm/inbox")
+        self.page.goto(f"{CMS_BASE_URL}/outreach/inbox")
         # The summary line only exists while drafts wait; an empty queue shows the empty state instead.
         expect(self.page.get_by_test_id("inbox-summary").or_(self.page.get_by_test_id("inbox-empty"))).to_be_visible(
             timeout=TIMEOUT_MS
@@ -36,10 +36,17 @@ class InboxPage:
         self.page.get_by_test_id("review-send").click()
 
     def expect_scheduled(self) -> None:
-        expect(self.page.get_by_test_id("review-scheduled")).to_be_visible(timeout=TIMEOUT_MS)
+        """Send confirms in place: one line above the next draft (or the empty state) for a few seconds."""
+        expect(self.page.get_by_test_id("review-confirmation")).to_contain_text("Accepted", timeout=TIMEOUT_MS)
 
     def expect_empty_with_scheduled(self) -> None:
         empty = self.page.get_by_test_id("inbox-empty")
+        # On a phone Review is a screen of its own: after the last draft it shows its empty state with the way back.
+        back = self.page.get_by_test_id("review-empty-inbox")
+        expect(empty.or_(back).first).to_be_visible(timeout=TIMEOUT_MS)
+        if not empty.is_visible():
+            self.taps += 1
+            back.click()
         expect(empty).to_be_visible(timeout=TIMEOUT_MS)
         # the tests close the send window: a closed window names its hours, never a clock (FIX-17b item 14)
         expect(empty).to_contain_text("scheduled, waiting for the send window (")

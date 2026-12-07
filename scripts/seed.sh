@@ -357,6 +357,21 @@ if guard "Step 4c: CRM Configuration" django_leads django_communicator django_ac
     # fields, scoring, deal stages, owners.
     docker exec -i -w "$SVC_DIR" "$CONTAINER" python manage.py shell < "$PACKAGE_ROOT/scripts/seed-crm.py"
 fi
+# The service's AI studio seeds: the product writer, tagger and image workers with their templates, the article
+# workflow and the demo company profile (version 1) the AI studio e2e runs against. They carry explicit pks, so they
+# go in before any step that creates enrichment workers or templates through the ORM (seed-comfy.py, Step 4d), and
+# profile_demo.json writes the profile past profile_service, which only an empty database takes (service CHANGELOG
+# "AI studio seeds") — a fresh seed is one. A service without one of the files skips it with a note.
+AI_STUDIO_SEEDS=(enrichment_workers.json article_workflow.json profile_demo.json)
+if guard "Step 4e: AI Studio Seeds" django_enrichment; then
+    for seed in "${AI_STUDIO_SEEDS[@]}"; do
+        if ! docker exec "$CONTAINER" test -f "$SVC_DIR/fixtures/common/$seed"; then
+            note skipped "Step 4e: $seed" "no fixtures/common/$seed in the service"
+            continue
+        fi
+        docker exec -w "$SVC_DIR" "$CONTAINER" python manage.py loaddata --no-color "fixtures/common/$seed"
+    done
+fi
 if guard "Step 4d: Enricher Picture Checks Demo" django_enrichment django_pim; then
     # After the package import (the products' main pictures): two demo comfy workers, their finished runs, the
     # results of every main picture of default-europe and one pending derived picture. No ComfyUI needed.

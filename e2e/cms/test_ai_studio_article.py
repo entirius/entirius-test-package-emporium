@@ -4,13 +4,17 @@
 
 """AI studio in the CMS, scenario 6: an article written step by step in Studio.
 
-New → brief → questions (answered, approved) → search phrases (primary picked) → outline (one AI correction) →
-draft → metadata (search preview) → document → "Open draft in Pages": the draft exists and is not published;
-the run cost is shown. Every run is new (its own brief), so the test re-runs on one seed.
-The search-phrases step researches through the toolbox SEO app: without it (`/api/ai-seo/`, the local image before
-its rebuild) that step fails, so the test stops there with a skip after checking the questions part.
-The fake models mark every question optional, so the required-answer check runs only when a question is required;
-otherwise the test warns that it was not exercised.
+The article workflow of the service seeds (`article_workflow.json`, search phrases first since service 4.1.0):
+New → brief → search phrases (primary picked) → questions (answered, approved) → insights → outline (one AI
+correction) → draft → voice → edit → metadata (search preview) → cover scenes → cover (a variant picked) → document →
+"Open draft in Pages": the draft exists and is not published; the run cost is shown. Every run is new (its own brief),
+so the test re-runs on one seed.
+The search-phrases step researches through the toolbox SEO app and every later step needs it: without the app
+(`/api/ai-seo/`) the first step fails, so the test checks that failure and stops with a skip. The cover pictures come
+from the toolbox media app (`fake` image provider).
+An Approve without answers is refused: below the template's `min_answers` the minimum note turns into an alert, with
+no minimum a required question says so. When neither applies (the fake model marked every question optional and the
+template asks for no minimum) the test warns that the check was not exercised.
 """
 
 from __future__ import annotations
@@ -62,20 +66,25 @@ def test_article_run_end_to_end(
     page = admin_page
     uid = _start_run(page)
     started_runs.append(uid)
-    _answer_questions(page, enrichment_api, uid)
     if not toolbox_seo:
+        page.get_by_test_id("step-keywords").click()
         expect(page.get_by_test_id("step-panel-keywords").get_by_test_id("step-failed")).to_be_visible(
             timeout=pages.AI_TIMEOUT
         )
         pytest.skip("the search-phrases step needs the AI toolbox SEO app (/api/ai-seo/), not served yet")
 
     _pick_keywords(page)
+    _answer_questions(page, enrichment_api, uid)
+    approve(step_panel(page, "insights"))
     _correct_outline(page)
-    approve(step_panel(page, "draft"))
+    for key in ("draft", "voice", "edit"):
+        approve(step_panel(page, key))
     meta = step_panel(page, "meta")
     expect(meta.get_by_test_id("meta-cards").get_by_test_id("search-snippet")).to_be_visible()
     studio.shoot(page, "06-article-meta", meta)
     approve(meta)
+    approve(step_panel(page, "cover_brief"))
+    _pick_cover(page)
     _open_draft(page, enrichment_api, uid)
 
 
@@ -89,14 +98,19 @@ def _start_run(page: Page) -> str:
 
 
 def _answer_questions(page: Page, api: studio.AdminApi, uid: str) -> None:
-    """Required answers are enforced on Approve; every question gets an answer, saved when the field is left."""
+    """Missing answers stop Approve; every question gets an answer, saved when the field is left."""
     panel = step_panel(page, "questions")
-    questions = _questions(api, uid)
-    if any(not question.get("optional") for question in questions):
+    value = _questions_value(api, uid)
+    questions = value["questions"]
+    if value.get("min_answers"):
+        panel.get_by_test_id("step-approve").click()
+        expect(panel.get_by_test_id("questions-minimum")).to_have_attribute("role", "alert")
+    elif any(not question.get("optional") for question in questions):
         panel.get_by_test_id("step-approve").click()
         expect(panel.get_by_text("An answer is required").first).to_be_visible()
     else:
-        warnings.warn("required-answer check not exercised: the model marked every question optional", stacklevel=2)
+        warnings.warn("missing-answer check not exercised: no minimum and every question optional", stacklevel=2)
+    expect(panel.get_by_test_id("step-approve")).to_be_visible()  # refused: the step still waits for review
     for index, question in enumerate(questions):
         _answer(panel.get_by_test_id(f"question-{index}"), question)
     panel.get_by_role("heading", name="Questions").click()  # leaving the field saves the answers
@@ -106,10 +120,11 @@ def _answer_questions(page: Page, api: studio.AdminApi, uid: str) -> None:
     approve(panel)
 
 
-def _questions(api: studio.AdminApi, uid: str) -> list[dict]:
+def _questions_value(api: studio.AdminApi, uid: str) -> dict:
+    """The questions step's value: `questions` and, when the template asks for one, `min_answers`."""
     run = api.get(f"{studio.ENRICHMENT}/runs/{uid}/")
     proposal_id = next(step["proposal_id"] for step in run["steps"] if step["key"] == "questions")
-    return api.get(f"{studio.ENRICHMENT}/proposals/{proposal_id}/")["proposed_value"]["questions"]
+    return api.get(f"{studio.ENRICHMENT}/proposals/{proposal_id}/")["proposed_value"]
 
 
 def _answer(field: Locator, question: dict) -> None:
@@ -140,6 +155,17 @@ def _correct_outline(page: Page) -> None:
     expect(panel.get_by_test_id("correction-busy")).to_be_hidden(timeout=pages.AI_TIMEOUT)
     expect(panel.get_by_test_id("thread-ask-2").get_by_test_id("ask-text")).to_have_text(OUTLINE_INSTRUCTION)
     studio.shoot(page, "06-article-outline", panel)
+    approve(panel)
+
+
+def _pick_cover(page: Page) -> None:
+    """Approve stays off until a variant is picked; a card hides its radio, so the card (its label) is clicked."""
+    panel = step_panel(page, "cover")
+    expect(panel.get_by_test_id("step-approve")).to_be_disabled()
+    pick = panel.get_by_test_id("cover-pick").first
+    pick.locator("xpath=ancestor::label[1]").click()
+    expect(pick).to_be_checked()
+    studio.shoot(page, "06-article-cover", panel)
     approve(panel)
 
 

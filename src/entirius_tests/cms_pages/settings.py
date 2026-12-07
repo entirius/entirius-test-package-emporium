@@ -2,7 +2,7 @@
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
-"""Communicator send settings (`/communicator/settings`): waiting messages with Send now.
+"""Outreach send settings (`/outreach/settings/sending`): waiting messages with Send now.
 
 A mail already sitting at the channel clock cannot be pulled earlier, so its row offers no second Send now;
 the departure column states the slot the send policy will use, never a clock that slides with the minute."""
@@ -25,7 +25,7 @@ class SettingsPage:
         self.taps = 0
 
     def open(self) -> None:
-        self.page.goto(f"{CMS_BASE_URL}/communicator/settings")
+        self.page.goto(f"{CMS_BASE_URL}/outreach/settings/sending")
         expect(self.page.get_by_test_id("settings-scheduled")).to_be_visible(timeout=TIMEOUT_MS)
 
     def row(self, message_id: int):

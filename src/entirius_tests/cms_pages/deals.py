@@ -2,8 +2,9 @@
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
-"""CRM deals: the deal dialog on the company card, the deal card (`/crm/deals/<id>`) and the board
-(`/crm/deals/board`, desktop) with one column per stage (`data-stage`)."""
+"""CRM deals: the deal dialog on the company card, the deal card (`/crm/deals/<id>`) and the pipeline
+(`/crm/deals/board`, the CRM start screen): at a desk one column per stage (`data-stage`), on a phone the stages as
+chips (`pipeline-stage-chip`) over the picked stage's cards; a drag works at a desk only."""
 
 from __future__ import annotations
 
@@ -44,7 +45,9 @@ class DealsBoardPage:
 
     def open(self) -> None:
         self.page.goto(f"{CMS_BASE_URL}/crm/deals/board")
-        expect(self.page.get_by_test_id("deals-board-columns")).to_be_visible(timeout=TIMEOUT_MS)
+        columns = self.page.get_by_test_id("deals-board-columns")
+        chips = self.page.get_by_test_id("pipeline-stage-chip").first
+        expect(columns.or_(chips)).to_be_visible(timeout=TIMEOUT_MS)
 
     def column(self, stage_key: str) -> Locator:
         return self.page.locator(f'[data-testid="deals-column"][data-stage="{stage_key}"]')
@@ -53,7 +56,7 @@ class DealsBoardPage:
         return self.page.locator(f'[data-testid="deal-card"][data-deal="{deal_id}"]')
 
     def drag(self, deal_id: int, stage_key: str) -> None:
-        """Mouse steps by the card's title into the column's card list: the board's sortable runs in fallback mode
+        """Desk only. Mouse steps by the card's title into the column's card list: the board's sortable runs in fallback mode
         and starts a drag only after the pointer moved a little; `drag_to` does not start it."""
         expect(self.card(deal_id)).to_be_visible(timeout=TIMEOUT_MS)
         source = self.card(deal_id).bounding_box()

@@ -2,8 +2,8 @@
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
-"""Shared helpers of the CRM steps (`features/steps/crm_*.py`): admin API roots of leads, communicator and todo, a
-status-checking JSON read and a poll."""
+"""Shared helpers of the CRM steps (`features/steps/crm_*.py`): admin API roots of leads, communicator, todo and
+notifications, a status-checking JSON read and a poll."""
 
 from __future__ import annotations
 
@@ -16,6 +16,7 @@ from entirius_tests.auth import obtain_jwt_token
 LEADS = "api/leads/v2/admin/{channel}/"
 COMMUNICATOR = "api/communicator/v2/admin/{channel}/"
 TODO = "api/todo/v2/admin/{channel}/"
+NOTIFICATIONS = "api/notifications/v2/admin/{channel}/"
 POLL_TIMEOUT_S = 60
 
 
@@ -34,6 +35,11 @@ def poll(check, timeout: float = POLL_TIMEOUT_S):
     while not (value := check()) and time.monotonic() < deadline:
         time.sleep(1)
     return value
+
+
+def company_ref(company_id: int | str) -> str:
+    """The `subject_ref` communicator and todo store for a leads company."""
+    return f"leads.Company:{company_id}"
 
 
 @contextmanager

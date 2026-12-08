@@ -24,10 +24,18 @@ Feature: CRM outbound loop — import, first mail, follow-ups, replies with a cl
     Then the company "company" is in stage "new"
     And the company "company" has no rule run
 
-  Scenario: An import with the rules on runs the rules of the first stage
-    When a fresh company is imported as "company" with the rules on
+  Scenario: An import of AI-worked companies with the rules on runs the rules of the first stage
+    When a fresh company in the contact mode "ai" is imported as "company" with the rules on
     Then the company "company" is in stage "new"
     And the company "company" has a rule run "fired"
+
+  Scenario: Of two matching rules only the first writes a draft and the second is recorded as skipped
+    Given two active rules on the stage "intel" draft the static mail "reply.thanks"
+    And a fresh company in the contact mode "ai" is imported as "company"
+    When the rules of the stage "intel" run for the company "company"
+    Then the review queue holds exactly one draft of the rules about the company "company"
+    And the second rule is recorded as skipped for the company "company" in favour of the first
+    And the company "company" has an activity "skipped" containing "superseded_by_rule:"
 
   Scenario: The import report names a column it did not read
     When a fresh company is imported as "company" with the columns
@@ -85,7 +93,7 @@ Feature: CRM outbound loop — import, first mail, follow-ups, replies with a cl
     And the company "company" has an open task "Read the reply"
 
   Scenario: A wrong-person reply gets a draft asking for the right person, approved like every draft
-    Given a fresh company is imported as "company"
+    Given a fresh company in the contact mode "ai" is imported as "company"
     And the company "company" is contacted with the static mail "reply.thanks"
     When the contact of "company" replies "I left the company" with the class "wrong_person"
     Then the review queue has a referral request to the contact of "company"
@@ -246,8 +254,8 @@ Feature: CRM outbound loop — import, first mail, follow-ups, replies with a cl
   Scenario: A skipped draft stays on the timeline with who skipped it and why
     Given a fresh company is imported as "company"
     When the company "company" gets a draft of the static mail "reply.thanks"
-    And the draft of "company" is skipped with the reason "bdd not this one"
-    Then the timeline shows the draft of "company" rejected by a person with the reason "bdd not this one"
+    And the draft of "company" is skipped with the reason "off_tone"
+    Then the timeline shows the draft of "company" rejected by a person with the reason "off_tone"
 
   Scenario: A company created in the first stage counts as entered there in the funnel
     Given a fresh company is imported as "company" with the columns

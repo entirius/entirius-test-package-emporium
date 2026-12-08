@@ -37,13 +37,23 @@ def _results(context) -> list[dict]:
     return data.get("results", []) if isinstance(data, dict) else data
 
 
-@when('I upload the package file "{name}" to the v2 admin endpoint "{path}"')
-def step_upload_package_file(context, name, path):
+def _upload_package_file(context, name: str, path: str, form: dict[str, str]) -> None:
     url = _v2_url(context, path)
     file_path = Path(context.test_package_path) / name
     with file_path.open("rb") as handle:
-        context.response = context.api.post(url, files={"file": (name, handle, "text/csv")})
+        context.response = context.api.post(url, files={"file": (name, handle, "text/csv")}, data=form)
     context.response_data = context.response.json()
+
+
+@when('I upload the package file "{name}" to the v2 admin endpoint "{path}"')
+def step_upload_package_file(context, name, path):
+    _upload_package_file(context, name, path, {})
+
+
+@when('I upload in the contact mode "{mode}" the package file "{name}" to the v2 admin endpoint "{path}"')
+def step_upload_package_file_mode(context, name, mode, path):
+    """The import option `contact_mode`: the mode of the companies the import creates (default `personal`)."""
+    _upload_package_file(context, name, path, {"contact_mode": mode})
 
 
 def _post_file_with_mapping(context, name: str, mapping: str, path: str) -> None:
@@ -169,12 +179,16 @@ def _company_url(context, alias: str, path: str = "") -> str:
     return _v2_url(context, f"leads/admin/{{channel_idx}}/{path}".replace("{company}", str(context.saved[alias])))
 
 
-@given('the leads company "{domain}" exists as "{alias}"')
-def step_company_exists(context, domain, alias):
-    context.api.post(_v2_url(context, "leads/admin/{channel_idx}/companies/"), json={"domain": domain})
+@given('the leads company "{domain}" in the contact mode "{mode}" exists as "{alias}"')
+def step_company_exists(context, domain, mode, alias):
+    """Created on the first run (a 400 on a later one: the domain exists), then put in `mode` (no-op when it is)."""
+    body = {"domain": domain, "contact_mode": mode}
+    context.api.post(_v2_url(context, "leads/admin/{channel_idx}/companies/"), json=body)
     results = _get_json(context, _v2_url(context, f"leads/admin/{{channel_idx}}/companies/?search={domain}"))["results"]
     assert results, f"company {domain} was not created"
     context.saved[alias] = results[0]["id"]
+    response = context.api.patch(_company_url(context, alias, "companies/{company}/"), json={"contact_mode": mode})
+    assert response.status_code == 200, f"contact mode {mode}: {response.status_code} {response.text[:300]}"
 
 
 @when('I run the leads test action "{name}" with body')
@@ -190,6 +204,7 @@ def step_leads_test_action(context, name):
     )
 
 
+@given('the company "{alias}" moves through the stages "{keys}"')
 @when('the company "{alias}" moves through the stages "{keys}"')
 def step_company_moves(context, alias, keys):
     url = _company_url(context, alias, "companies/{company}/transition/")

@@ -46,8 +46,9 @@ Page objects:
 The file runs twice on the same seed, so every test builds its own state through the admin API:
 
 - **Own thread per run.** Drafts come from `communicator/…/test/communicate/` with a unique recipient
-  (`e2e-<ns>@<seeded domain>`) on a seeded company (`example-shop-4/5/6.test`). The CSV-to-draft path belongs to
-  `@funnel`, which consumes it on a seed.
+  (`e2e-<ns>@<seeded domain>`) on a seeded company (`example-shop-4/5/6.test`, all three `ai`: leads counts a draft
+  of that endpoint as automated, and refuses it for a company in another contact mode). The CSV-to-draft path belongs
+  to `@funnel`, which consumes it on a seed.
 - **Own Inbox.** Every other `review_required` draft is skipped first, so the Inbox holds only the test's draft.
 - **Own CSV.** Step 1 uploads the first row of `package/leads--default-europe.csv` under a unique domain. The CMS
   `POST imports/` is routed to `test/import-now/` (same multipart body), so the import completes in the request.

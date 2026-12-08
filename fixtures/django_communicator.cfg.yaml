@@ -24,6 +24,9 @@
     languages: [1, 2]
     timezone: Europe/Warsaw
     country: PL
+    # one BDD run writes about 12 automated first drafts on this channel; 500 % of the cap of 10 lets the
+    # re-runnable part run twice more on one database
+    draft_quota_percent: 500
     mode: sandbox
     sandbox_mailbox: sandbox@greenmail.test
     live_enabled: false

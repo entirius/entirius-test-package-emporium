@@ -4,6 +4,9 @@
 #   communicator 1–99, leads 100–199, notifications 200–299, siteintel 300–399.
 # example-shop-1.test stays free for the plan 12 funnel import; example-shop-4.test holds 3 contacts
 # (plans 10–12); blocked@example-shop-9.test matches the communicator suppression (plan 05).
+# Contact modes (who works a company; automation reaches only `ai`): example-shop-3 to -7 are `ai` (the rule, rotation
+# and e2e funnel scenarios; the e2e drafts of -4 and -5 come from communicator's development endpoint, which leads
+# counts as automated), example-shop-2 is `phone`; the retention companies of django_leads_retention keep `personal`.
 # loaddata bypasses save(): languages are listed explicitly (pl=1, en=2) and nothing emits stage_entered.
 # =========================================================================
 
@@ -173,6 +176,7 @@
     source: csv
     external_ref: ""
     do_not_contact: false
+    contact_mode: phone
     customer_uid: 91010000-0000-4000-8000-000000000001  # shop customer 9101 (django_accounts) — L-15 card badge
     rotation_count: 0
     last_activity_at: null
@@ -196,6 +200,7 @@
     source: csv
     external_ref: ""
     do_not_contact: false
+    contact_mode: ai
     customer_uid: null
     rotation_count: 0
     last_activity_at: null
@@ -219,6 +224,7 @@
     source: form
     external_ref: ""
     do_not_contact: false
+    contact_mode: ai
     customer_uid: null
     rotation_count: 0
     last_activity_at: null
@@ -242,6 +248,7 @@
     source: manual
     external_ref: ""
     do_not_contact: false
+    contact_mode: ai
     customer_uid: null
     rotation_count: 0
     last_activity_at: null
@@ -265,6 +272,7 @@
     source: connector
     external_ref: ""
     do_not_contact: false
+    contact_mode: ai
     customer_uid: null
     rotation_count: 0
     last_activity_at: null
@@ -288,6 +296,7 @@
     source: csv
     external_ref: ""
     do_not_contact: true
+    contact_mode: ai
     customer_uid: null
     rotation_count: 0
     last_activity_at: null

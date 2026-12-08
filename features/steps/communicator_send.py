@@ -58,6 +58,25 @@ def step_cap_room(context, count):
     assert response.status_code == 200, f"policy: {response.status_code} {response.text}"
 
 
+def _delete_closed_period(context, period_id: int) -> None:
+    response = context.api.delete(_url(context, f"policy/closed-periods/{period_id}/"))
+    assert response.status_code in (204, 404), f"closed period {period_id}: {response.status_code} {response.text}"
+
+
+@given("the send policy is closed from {first} to {last} of the reference week")
+@when("the send policy is closed from {first} to {last} of the reference week")
+def step_closed_period(context, first, last):
+    """Both days inclusive, in the channel calendar; the period is deleted when the scenario ends."""
+    body = {
+        "start_date": clock.reference_day(first).isoformat(),
+        "end_date": clock.reference_day(last).isoformat(),
+        "label": "BDD closed days",
+    }
+    response = context.api.post(_url(context, "policy/closed-periods/"), json=body)
+    assert response.status_code == 201, f"closed period: {response.status_code} {response.text}"
+    context.add_cleanup(_delete_closed_period, context, response.json()["id"])
+
+
 def _create_approved(context, template_key: str, email_address: str) -> dict:
     """A static auto-approve message on a thread of its own (unique subject_ref)."""
     body = {

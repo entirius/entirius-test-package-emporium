@@ -11,7 +11,8 @@ Feature: Leads funnel — a CSV row to a reply in the notification bar
   are consumed — re-run after `make seed`. Mailbox deltas count only the funnel's own mail (sent to its contacts or
   naming them or the company in the subject), remembered in the Background of the same scenario: send-due and the
   escalation run also deliver what earlier features left behind, so the deltas hold inside the full `make bdd` run.
-  The import goes through `test/import-now/` (the queued import needs a temp dir shared by service and worker).
+  The import goes through `test/import-now/` (the queued import needs a temp dir shared by service and worker) and
+  creates the company in the contact mode `ai`: automation (rules, follow-ups, rotation) reaches only those.
   A company created
   by the import starts in `new` without a `stage_entered` signal, so step 2 runs the stage rules through
   `test/evaluate/`. Recordings of example-shop-1.test cover lighthouse (PageSpeed Insights) and urlscan; the
@@ -41,7 +42,7 @@ Feature: Leads funnel — a CSV row to a reply in the notification bar
     And the response field "mode" should equal "sandbox"
 
   Scenario: Funnel 1 a CSV with two contacts becomes one new company
-    When I upload the package file "leads--funnel.csv" to the v2 admin endpoint "leads/admin/{channel_idx}/test/import-now/"
+    When I upload in the contact mode "ai" the package file "leads--funnel.csv" to the v2 admin endpoint "leads/admin/{channel_idx}/test/import-now/"
     Then the response status should be 200
     And I save the response field "id" as "batch_id"
     And the import batch "batch_id" has finished

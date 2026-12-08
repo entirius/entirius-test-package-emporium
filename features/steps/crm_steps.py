@@ -7,7 +7,8 @@ review queue and the sandbox, replies with a class through the development endpo
 
 Need `the channel is the primary channel` and an authenticated staff user earlier in the scenario. Nothing here
 consumes the seed: every company and address is unique per run, and every change to the channel configuration is put
-back when the scenario ends."""
+back when the scenario ends. A company saved as `company` also saves `company.email`, `.domain`, `.name`,
+`.contact`, `.message` (its last draft) and `company_thread` (the thread of the communicator steps)."""
 
 from __future__ import annotations
 
@@ -31,11 +32,11 @@ def subject_ref(context, alias: str) -> str:
 
 
 def upload(context, csv: str, form: dict[str, str]) -> None:
-    """`test/import-now/` imports in the request but takes the file only; form fields (`run_rules`) go through
+    """`test/import-now/` imports in the request and takes the file with `contact_mode`; `run_rules` goes through
     `imports/` and the worker, which may still drain the seed's tasks right after `make seed`."""
     files = {"file": ("bdd-crm.csv", io.BytesIO(csv.encode()), "text/csv")}
-    if not form:
-        batch = ok(context.api.post(url(context, LEADS, "test/import-now/"), files=files))
+    if "run_rules" not in form:
+        batch = ok(context.api.post(url(context, LEADS, "test/import-now/"), files=files, data=form))
         assert batch["status"] == "done", f"import: {batch}"
         context.saved["import_batch"] = batch
         return
@@ -77,9 +78,15 @@ def step_fresh_company(context, alias):
     import_fresh(context, alias, {}, {})
 
 
-@when('a fresh company is imported as "{alias}" with the rules on')
-def step_fresh_company_rules(context, alias):
-    import_fresh(context, alias, {}, {"run_rules": "true"})
+@given('a fresh company in the contact mode "{mode}" is imported as "{alias}"')
+def step_fresh_company_mode(context, alias, mode):
+    """The import option `contact_mode` (default `personal`): automation reaches only `ai` companies."""
+    import_fresh(context, alias, {}, {"contact_mode": mode})
+
+
+@when('a fresh company in the contact mode "{mode}" is imported as "{alias}" with the rules on')
+def step_fresh_company_rules(context, alias, mode):
+    import_fresh(context, alias, {}, {"run_rules": "true", "contact_mode": mode})
 
 
 @given('a fresh company is imported as "{alias}" with the columns')
@@ -128,15 +135,19 @@ def skip_if_waiting(context, message_id: int) -> None:
         context.api.post(url(context, COMMUNICATOR, f"review/{message_id}/skip/"), json={})
 
 
+@given('the company "{alias}" gets a draft of the static mail "{template_key}"')
 @when('the company "{alias}" gets a draft of the static mail "{template_key}"')
 def step_draft_only(context, alias, template_key):
+    """Saves the draft as `<alias>.message` and its thread as `<alias>_thread` (the communicator steps' alias)."""
     context.saved[f"{alias}.message"] = message_id = draft(context, alias, template_key)
+    context.saved[f"{alias}_thread"] = message(context, alias)["thread"]["id"]
     context.add_cleanup(skip_if_waiting, context, message_id)
 
 
 @when('the company "{alias}" is approved for the static mail "{template_key}"')
 def step_approved(context, alias, template_key):
     context.saved[f"{alias}.message"] = message_id = draft(context, alias, template_key)
+    context.saved[f"{alias}_thread"] = message(context, alias)["thread"]["id"]
     accept(context, message_id)
 
 
@@ -190,6 +201,7 @@ def sequence_state(context, alias: str, holds) -> dict:
     return state or thread(context, alias).get("sequence") or {}
 
 
+@given('the thread of the company "{alias}" runs the sequence "{key}" with a follow-up due')
 @then('the thread of the company "{alias}" runs the sequence "{key}" with a follow-up due')
 def step_sequence_running(context, alias, key):
     expected = sequence_id(context, key)

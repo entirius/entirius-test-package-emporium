@@ -4,10 +4,12 @@ Feature: Leads — stage rules, intel analysis, recipient pick and rotation
   I want entering a stage or finishing an audit to leave a reviewable draft for the right person
   So that nobody is written to without email, legal basis, hooks or after asking not to be contacted
 
-  Rules of fixtures/django_leads.cfg.yaml: new → request_audit, intel_ready → lead.cold.shop (ai_pick, hooks
-  required), contacted → lead.cold.b2b (primary). Stage changes are evaluated by the worker, `test/evaluate/`
-  runs the same rules synchronously; timeline checks poll. The fake toolbox answers `leads.analysis` with three
-  hooks and `leads.pick_recipient` with the first candidate that has an email. Edge cases: L-08…L-12, L-14.
+  Automation reaches only companies whose contact mode is `ai`: the seeded companies of these scenarios are `ai`, and
+  L-08 creates its company as `ai`, so the gate behind the mode is reached. Rules of fixtures/django_leads.cfg.yaml:
+  new → request_audit, intel_ready → lead.cold.shop (ai_pick, hooks required), contacted → lead.cold.b2b (primary).
+  Stage changes are evaluated by the worker, `test/evaluate/` runs the same rules synchronously; timeline checks
+  poll. The fake toolbox answers `leads.analysis` with three hooks and `leads.pick_recipient` with the first candidate
+  that has an email. Edge cases: L-08…L-12, L-14.
   L-14 is one-shot (it walks three example-shop-4 sequences and parks the company) — re-run after `make seed`.
 
   Background:
@@ -15,7 +17,7 @@ Feature: Leads — stage rules, intel analysis, recipient pick and rotation
     And I am authenticated as an admin user
 
   Scenario: L-08 a company without any contact email is skipped, never drafted, and a skip starts no cooldown
-    Given the leads company "no-email-shop.test" exists as "company_id"
+    Given the leads company "no-email-shop.test" in the contact mode "ai" exists as "company_id"
     When I POST to the v2 admin endpoint "leads/admin/{channel_idx}/companies/{company_id}/transition/" with body
       """
       {"stage_key": "contacted"}

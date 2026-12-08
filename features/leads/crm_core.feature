@@ -71,7 +71,7 @@ Feature: CRM core — owners, custom fields, tasks, the today list and mail writ
     Given a fresh company owned by the editor staff user is imported as "company"
     When a phone task "Call the owner" due now is created about the company "company" for the editor staff user
     Then the task of the company "company" is on the today list of the editor staff user
-    When the task of the company "company" is done with the outcome "talked, sending an offer"
+    When the task of the company "company" is done with the result "answered" and the outcome "talked, sending an offer"
     Then the company "company" has an activity "task" containing "done: Call the owner"
 
   Scenario: A due task rings the owner's bell once

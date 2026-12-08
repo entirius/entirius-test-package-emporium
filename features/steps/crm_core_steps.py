@@ -11,10 +11,9 @@ from datetime import UTC, datetime
 
 from behave import given, then, when
 
-from entirius_tests.crm import LEADS, TODO, as_role, ok, poll, staff_id, url
+from entirius_tests.crm import LEADS, NOTIFICATIONS, TODO, as_role, ok, poll, staff_id, url
 from entirius_tests.stock_alerts import service_shell
 
-NOTIFICATIONS = "api/notifications/v2/admin/{channel}/"
 REMIND = "from django_todo.tasks.remind import remind_due\nprint('REMINDED', remind_due())\n"
 
 
@@ -90,10 +89,10 @@ def step_today_of(context, alias, role):
     assert context.saved[f"{alias}.task"] in ids, f"today of {role}: {ids}"
 
 
-@when('the task of the company "{alias}" is done with the outcome "{outcome}"')
-def step_task_done(context, alias, outcome):
+@when('the task of the company "{alias}" is done with the result "{result}" and the outcome "{outcome}"')
+def step_task_done(context, alias, result, outcome):
     path = f"tasks/{context.saved[f'{alias}.task']}/done/"
-    ok(context.api.post(url(context, TODO, path), json={"outcome": outcome}))
+    ok(context.api.post(url(context, TODO, path), json={"result": result, "outcome": outcome}))
 
 
 @when("the due reminder has run")
